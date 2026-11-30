@@ -1,0 +1,46 @@
+name: Design quality gates
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: design-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  design:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Static gates and negative fixtures
+        run: npm run check
+      - name: Build both HTML entries
+        run: npm run build
+      - name: Verify generated entries and local assets
+        run: node scripts/check-design.mjs --built
+      - name: Install CI browser
+        run: npx --no-install playwright install --with-deps chromium
+      - name: Accessibility and interaction acceptance
+        run: npm run test:e2e
+      - name: Preserve failure diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: design-acceptance-failure
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 7

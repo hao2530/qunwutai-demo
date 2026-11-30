@@ -1,0 +1,48 @@
+/* 黑曜 · 终端 —— 鹰角 / 明日方舟风格：高对比深色、琥珀强调、斜切面板。 */
+:is(.pw-app,.pw-dialog).pw-theme-arknights{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;--pw-bg:#080d13;--pw-surface:#101821;--pw-surface-soft:#151f29;--pw-surface-muted:#0c131b;--pw-hover:#1d2936;--pw-ink:#f5f8fa;--pw-muted:#a6b6c1;--pw-line:#273847;--pw-line-soft:#1f2d39;--pw-line-strong:#3e556a;--pw-primary:#e2a93f;--pw-primary-strong:#bd8427;--pw-primary-soft:#3b2c14;--pw-primary-pale:#261f11;--pw-on-primary:#171007;--pw-sky-soft:#0c2229;--pw-sky-line:#1b3d49;--pw-sky-text:#b6e2ea;--pw-sky-muted:#8aafb8;--pw-glass-surface:var(--pw-surface);--pw-glass-surface-strong:var(--pw-surface-soft);--pw-glass-border:var(--pw-line-strong);--pw-glass-highlight:rgba(255,255,255,.1);--pw-glass-edge:inset 0 1px 0 rgba(255,255,255,.1)}
+.pw-app.pw-theme-arknights{background:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px),radial-gradient(ellipse at 18% 0%,#13202b 0%,transparent 48%),var(--pw-bg)!important;background-size:32px 32px,32px 32px,auto,auto}
+.pw-app.pw-theme-arknights::before,.pw-app.pw-theme-arknights::after{display:none!important}
+.pw-app.pw-theme-arknights :is(.pw-workspace>.pw-rail,.pw-workspace>.pw-content,.pw-inspector,.pw-inbox,.pw-source-page,.pw-single-panel>.pw-disclosure,.pw-floating-calendar){backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-color:var(--pw-line-strong);box-shadow:0 0 0 1px var(--pw-line-strong),inset 0 1px 0 rgba(255,255,255,.06)}
+.pw-app.pw-theme-arknights :is(.pw-workspace>.pw-rail,.pw-workspace>.pw-content,.pw-inspector,.pw-inbox,.pw-source-page){border-radius:12px}
+.pw-app.pw-theme-arknights :is(.pw-weather-box,.pw-date-box,.pw-urgent,.pw-platforms button,.pw-source-card,.pw-inbox-list>li,.pw-single-panel>.pw-disclosure){border-radius:0!important;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);border-color:var(--pw-line-strong)!important;background:var(--pw-surface-soft)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.pw-app.pw-theme-arknights .pw-schedule-meta .pw-weather-box{background:linear-gradient(135deg,color-mix(in srgb,var(--pw-primary) 12%,var(--pw-surface)),var(--pw-surface-soft))!important}
+.pw-app.pw-theme-arknights .pw-schedule-meta .pw-date-box{background:linear-gradient(135deg,color-mix(in srgb,var(--pw-sky-soft) 38%,var(--pw-surface)),var(--pw-surface-soft))!important}
+.pw-app.pw-theme-arknights .pw-weather-icon{border-radius:6px!important;background:var(--pw-primary-soft)!important;color:var(--pw-primary)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pw-primary) 42%,transparent)}
+.pw-app.pw-theme-arknights :is(.pw-weather-place,.pw-date-foot i){border-radius:4px!important}
+.pw-app.pw-theme-arknights .pw-urgent:not(.pw-urgent-clear)::before{background:var(--pw-primary)!important}
+.pw-app.pw-theme-arknights .pw-liquid-nav .glass{background:var(--pw-surface)!important;border-color:var(--pw-line-strong);box-shadow:none!important}
+.pw-app.pw-theme-arknights .pw-bottom-nav>button[aria-current=page]{background:var(--pw-primary)!important;color:var(--pw-on-primary)!important}
+.pw-app.pw-theme-arknights .pw-fab{background:var(--pw-primary)!important;color:var(--pw-on-primary)!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--pw-primary) 55%,transparent),0 14px 32px rgba(0,0,0,.35)!important}
+.pw-app.pw-theme-arknights .pw-page-heading h1{font-weight:800;letter-spacing:.12em}
+.pw-app.pw-theme-arknights :is(.pw-timeline-heading h2,.pw-subsection-title,.pw-disclosure-copy strong,.pw-urgent-heading){letter-spacing:.07em;font-weight:700}
+.pw-app.pw-theme-arknights :is(.pw-chip,.pw-weather-place,.pw-date-foot i,.pw-inbox-status>button){border-radius:2px}
+.pw-app.pw-theme-arknights .pw-chip{letter-spacing:.05em;font-weight:600}
+.pw-app.pw-theme-arknights .pw-timeline-heading h2::before{content:"";display:inline-block;width:3px;height:12px;margin-right:8px;background:var(--pw-primary);vertical-align:-1px}
+.pw-app.pw-theme-arknights .pw-weather-copy strong,
+.pw-app.pw-theme-arknights .pw-date-box :is(.pw-date-month,.pw-date-day){font-weight:800;letter-spacing:-.03em}
+
+/* 素白 · 系统 —— Apple HIG 风格：清爽白面、系统蓝、克制留白。 */
+:is(.pw-app,.pw-dialog).pw-theme-apple{--pw-bg:#f5f5f7;--pw-surface:#ffffff;--pw-surface-soft:#fafafa;--pw-surface-muted:#f2f2f7;--pw-hover:#e9e9ee;--pw-ink:#1d1d1f;--pw-muted:#6e6e73;--pw-line:#e3e3e8;--pw-line-soft:#ececf1;--pw-line-strong:#d2d2d7;--pw-primary:#0088ff;--pw-primary-strong:#0067d6;--pw-primary-soft:#e6f2ff;--pw-primary-pale:#f0f7ff;--pw-on-primary:#ffffff;--pw-sky-soft:#e9f0ff;--pw-sky-line:#c8d6f2;--pw-sky-text:#2f57b0;--pw-sky-muted:#5f739f;--pw-panel-radius:28px;--pw-glass-surface:color-mix(in srgb,var(--pw-surface) 82%,transparent);--pw-glass-surface-strong:color-mix(in srgb,var(--pw-surface) 92%,transparent)}
+.pw-app.pw-theme-apple :is(.pw-weather-box,.pw-date-box,.pw-platforms button,.pw-source-card,.pw-inbox-list>li){border-radius:20px}
+.pw-app.pw-theme-apple .pw-weather-box{background:linear-gradient(135deg,#f3f6fb,#ffffff)!important}
+.pw-app.pw-theme-apple .pw-date-box{background:linear-gradient(135deg,#eef5ff,#ffffff)!important}
+.pw-app.pw-theme-apple.pw-glass-high :is(.pw-workspace>.pw-rail,.pw-workspace>.pw-content,.pw-inspector,.pw-inbox,.pw-source-page){box-shadow:0 20px 48px rgba(29,29,31,.08),inset 0 1px 0 rgba(255,255,255,.9)}
+.pw-app.pw-theme-apple.pw-glass-high .pw-button.pw-primary{background:var(--pw-primary)!important;color:#ffffff!important;border-color:var(--pw-primary)!important}
+.pw-app.pw-theme-apple .pw-fab{background:var(--pw-primary)!important;color:#ffffff!important;box-shadow:0 14px 32px rgba(0,136,255,.32)!important}
+
+/* 众生 · 行记 —— 明日方舟「众生行记」：近黑底、薄荷青辉光、蓝紫辅助。 */
+:is(.pw-app,.pw-dialog).pw-theme-zsxj{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;--pw-bg:#070a0b;--pw-surface:#0e1417;--pw-surface-soft:#121a1e;--pw-surface-muted:#0a1012;--pw-hover:#182328;--pw-ink:#eff7f2;--pw-muted:#9fb4ad;--pw-line:#223136;--pw-line-soft:#1b282c;--pw-line-strong:#33464d;--pw-primary:#43d6b1;--pw-primary-strong:#2aa88c;--pw-primary-soft:#0f2b27;--pw-primary-pale:#0a1f1c;--pw-on-primary:#04110d;--pw-sky-soft:#0f2329;--pw-sky-line:#1d3a42;--pw-sky-text:#b8e5e6;--pw-sky-muted:#85b3b5;--pw-glass-surface:var(--pw-surface);--pw-glass-surface-strong:var(--pw-surface-soft);--pw-glass-border:var(--pw-line-strong);--pw-glass-highlight:rgba(120,255,220,.12);--pw-glass-edge:inset 0 1px 0 rgba(150,245,206,.14)}
+.pw-app.pw-theme-zsxj{background:radial-gradient(ellipse at 14% 8%,rgba(67,214,177,.14),transparent 46%),radial-gradient(ellipse at 86% 18%,rgba(85,122,204,.16),transparent 50%),radial-gradient(ellipse at 60% 100%,rgba(40,92,167,.12),transparent 56%),var(--pw-bg)!important}
+.pw-app.pw-theme-zsxj::before,.pw-app.pw-theme-zsxj::after{display:none!important}
+.pw-app.pw-theme-zsxj :is(.pw-workspace>.pw-rail,.pw-workspace>.pw-content,.pw-inspector,.pw-inbox,.pw-source-page,.pw-single-panel>.pw-disclosure,.pw-floating-calendar){backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-color:var(--pw-line-strong)}
+.pw-app.pw-theme-zsxj :is(.pw-weather-box,.pw-date-box,.pw-urgent,.pw-platforms button,.pw-source-card,.pw-inbox-list>li,.pw-single-panel>.pw-disclosure){border-radius:18px;border-color:var(--pw-line-strong);background:var(--pw-surface-soft);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 28px rgba(0,0,0,.28)}
+.pw-app.pw-theme-zsxj .pw-weather-box{background:linear-gradient(135deg,color-mix(in srgb,var(--pw-primary) 14%,var(--pw-surface)),var(--pw-surface-soft))}
+.pw-app.pw-theme-zsxj .pw-date-box{background:linear-gradient(135deg,color-mix(in srgb,#557acc 20%,var(--pw-surface)),var(--pw-surface-soft))}
+.pw-app.pw-theme-zsxj .pw-weather-icon{background:color-mix(in srgb,var(--pw-primary) 18%,transparent);color:var(--pw-primary);box-shadow:0 0 18px color-mix(in srgb,var(--pw-primary) 30%,transparent)}
+.pw-app.pw-theme-zsxj .pw-urgent:not(.pw-urgent-clear)::before{background:linear-gradient(180deg,var(--pw-primary),#557acc)}
+.pw-app.pw-theme-zsxj .pw-timeline .pw-time strong{color:var(--pw-primary);text-shadow:0 0 14px color-mix(in srgb,var(--pw-primary) 35%,transparent)}
+.pw-app.pw-theme-zsxj .pw-liquid-nav .glass{background:var(--pw-surface)!important;border-color:var(--pw-line-strong);box-shadow:none!important}
+.pw-app.pw-theme-zsxj .pw-bottom-nav>button[aria-current=page]{background:color-mix(in srgb,var(--pw-primary) 16%,transparent);color:var(--pw-primary);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pw-primary) 30%,transparent)}
+.pw-app.pw-theme-zsxj .pw-fab{background:var(--pw-primary)!important;color:var(--pw-on-primary)!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--pw-primary) 50%,transparent),0 12px 32px rgba(67,214,177,.32)!important}
+.pw-app.pw-theme-zsxj .pw-page-heading h1{font-weight:650;letter-spacing:.08em}
+.pw-app.pw-theme-zsxj .pw-schedule-list.pw-timeline>li{border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 28px rgba(0,0,0,.25)}

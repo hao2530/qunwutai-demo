@@ -1,0 +1,70 @@
+:is(.pw-app,.pw-dialog,.pw-floating-calendar) {
+  --pw-motion-fast: 120ms;
+  --pw-motion-state: 180ms;
+  --pw-motion-surface: 240ms;
+  --pw-motion-ease: cubic-bezier(.16,1,.3,1);
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  :is(.pw-app,.pw-dialog) :is(.pw-button,.pw-icon,.pw-fab,.pw-material-options button) {
+    transition: background-color var(--pw-motion-state) ease, box-shadow var(--pw-motion-state) ease, scale var(--pw-motion-fast) var(--pw-motion-ease);
+  }
+  :is(.pw-app,.pw-dialog) :is(.pw-button,.pw-icon,.pw-fab,.pw-material-options button,.pw-bottom-nav > button):not(:disabled):active {
+    scale: .97;
+  }
+  .pw-app .pw-bottom-nav > button[aria-current=page] .pw-nav-icon > svg {
+    animation: pw-selection-settle var(--pw-motion-surface) var(--pw-motion-ease);
+  }
+  .pw-app .pw-toggle > span,
+  .pw-app .pw-disclosure-chevron {
+    transition: transform var(--pw-motion-state) var(--pw-motion-ease);
+  }
+  .pw-app .pw-disclosure-content {
+    animation: pw-content-reveal var(--pw-motion-state) var(--pw-motion-ease);
+  }
+  .pw-dialog[data-state=open],
+  .pw-floating-calendar[data-state=open] {
+    animation: pw-surface-open var(--pw-motion-surface) var(--pw-motion-ease);
+  }
+  .pw-dialog[data-state=closed],
+  .pw-floating-calendar[data-state=closed] {
+    animation: pw-surface-close var(--pw-motion-fast) ease-in;
+    pointer-events: none;
+  }
+  [data-slot=dialog-overlay]:has(~ .pw-dialog)[data-state=open] {
+    animation: pw-overlay-open 200ms ease-out;
+  }
+  [data-slot=dialog-overlay]:has(~ .pw-dialog)[data-state=closed] {
+    animation: pw-overlay-open var(--pw-motion-fast,120ms) ease-in reverse;
+  }
+}
+
+@keyframes pw-selection-settle {
+  from { transform: scale(.88); }
+  to { transform: scale(1); }
+}
+@keyframes pw-content-reveal {
+  from { opacity: .6; }
+  to { opacity: 1; }
+}
+@keyframes pw-surface-open {
+  from { opacity: .5; scale: .98; }
+  to { opacity: 1; scale: 1; }
+}
+@keyframes pw-surface-close {
+  from { opacity: 1; scale: 1; }
+  to { opacity: 0; scale: .98; }
+}
+@keyframes pw-overlay-open {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .pw-app, .pw-app *, .pw-app *::before, .pw-app *::after,
+  .pw-dialog, .pw-dialog *, .pw-floating-calendar, .pw-floating-calendar *,
+  [data-slot=dialog-overlay]:has(~ .pw-dialog) {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,462 @@
+:is(.pw-app,.pw-dialog) {
+  --pw-control-light: rgba(255,255,255,.64);
+  --pw-control-rim: rgba(255,255,255,.88);
+  --pw-control-fill: color-mix(in srgb, var(--pw-surface) 36%, transparent);
+  --pw-control-shadow: 0 4px 10px rgba(38,69,79,.1);
+  --pw-control-blur: 12px;
+}
+:is(.pw-app.pw-glass-lite,.pw-dialog.pw-dialog-glass-lite) {
+  --pw-control-fill: color-mix(in srgb, var(--pw-surface) 64%, transparent);
+  --pw-control-blur: 6px;
+}
+:is(.pw-app,.pw-dialog):is(.pw-theme-night,.pw-theme-arknights,.pw-theme-zsxj) {
+  --pw-control-light: rgba(220,244,246,.13);
+  --pw-control-rim: rgba(220,244,246,.26);
+  --pw-control-shadow: 0 4px 12px rgba(0,0,0,.22);
+}
+.pw-app:is(.pw-glass-high,.pw-glass-lite) {
+  --pw-glass-border: color-mix(in srgb, var(--pw-surface) 82%, transparent);
+  --pw-glass-highlight: rgba(255,255,255,.7);
+  --pw-glass-shadow: 0 16px 48px rgba(38,69,79,.09);
+  --pw-glass-surface: color-mix(in srgb, var(--pw-surface) 24%, transparent);
+  --pw-glass-surface-strong: color-mix(in srgb, var(--pw-surface) 32%, transparent);
+  --pw-glass-edge: inset 0 1px 1px rgba(255,255,255,.9), inset 0 -1px 1px rgba(75,112,128,.12);
+}
+
+.pw-app {
+  position: relative;
+  isolation: isolate;
+  padding-bottom: calc(102px + env(safe-area-inset-bottom));
+  animation: none;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.pw-app.pw-glass-high {
+  background:
+    radial-gradient(ellipse at 8% 12%, #cfebe5 0%, transparent 42%),
+    radial-gradient(ellipse at 88% 22%, #d4e5f3 0%, transparent 44%),
+    radial-gradient(ellipse at 65% 100%, #c3dbdf 0%, transparent 50%),
+    #edf2ef;
+  background-attachment: fixed;
+}
+
+.pw-glass-high::before, .pw-glass-high::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+  width: 76vw;
+  height: 70vh;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.58);
+  box-shadow: inset 0 18px 55px rgba(255,255,255,.42), 0 20px 70px rgba(66,119,139,.08);
+  background: linear-gradient(155deg, rgba(255,255,255,.36), rgba(156,201,208,.1) 60%, rgba(137,185,198,.24));
+  transform: rotate(-28deg);
+}
+.pw-glass-high::before { left: -23vw; top: 40vh; }
+.pw-glass-high::after { right: -30vw; top: -27vh; }
+
+.pw-app .pw-main { max-width: 1380px; padding: 30px 30px 0; }
+.pw-app .pw-page-heading h1 { font-family: inherit; font-size:var(--pw-text-page); font-weight: 600; letter-spacing: -.035em; }
+.pw-app .pw-workspace {
+  gap: 14px;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.pw-app :is(.pw-workspace > .pw-rail,.pw-workspace > .pw-content,.pw-inspector) { border: 1px solid var(--pw-line); }
+.pw-app .pw-course-workspace { grid-template-columns: minmax(0,1fr) 310px; }
+
+.pw-glass-high :is(.pw-workspace > .pw-rail,.pw-workspace > .pw-content,.pw-inspector,.pw-inbox,.pw-source-page,.pw-single-panel > .pw-disclosure) {
+  border: 1px solid var(--pw-glass-border);
+  border-radius: 24px;
+  background: linear-gradient(145deg, rgba(255,255,255,.2), transparent 44%), var(--pw-glass-surface);
+  box-shadow: var(--pw-glass-edge), var(--pw-glass-shadow);
+  backdrop-filter: blur(22px) saturate(135%);
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+}
+.pw-glass-high .pw-workspace > .pw-content { background-color: var(--pw-glass-surface-strong); }
+.pw-app :is(.pw-rail,.pw-inspector) { padding-top: 24px; }
+.pw-glass-high .pw-content-toolbar {
+  background: linear-gradient(110deg, rgba(255,255,255,.38), transparent), color-mix(in srgb, var(--pw-surface) 22%, transparent);
+  border-bottom-color: color-mix(in srgb, var(--pw-primary) 12%, transparent);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.pw-glass-high .pw-single-panel { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.pw-app .pw-single-panel > .pw-disclosure { flex-shrink: 0; border-radius: 20px; }
+.pw-app .pw-disclosure-toggle { min-height: 76px; }
+.pw-glass-high .pw-disclosure-content { border-top-color: color-mix(in srgb, var(--pw-primary) 12%, transparent); }
+.pw-glass-high :is(.pw-inbox-toolbar,.pw-inbox-tabs,.pw-source-toolbar) { background: transparent; }
+
+.pw-app :is(.pw-button,.pw-segment,.pw-material-options) { border-radius: 14px; }
+.pw-app :is(.pw-icon,.pw-segment button,.pw-material-options button,.pw-calendar-grid button) { border-radius: 10px; }
+.pw-glass-high .pw-button:not(.pw-primary) {
+  background: color-mix(in srgb, var(--pw-surface) 56%, transparent);
+  border-color: color-mix(in srgb, var(--pw-surface) 86%, var(--pw-line));
+  box-shadow: var(--pw-glass-edge), 0 2px 6px rgba(38,69,79,.03);
+}
+.pw-glass-high .pw-button.pw-primary {
+  background: linear-gradient(155deg, color-mix(in srgb, var(--pw-primary) 82%, white), var(--pw-primary));
+  border-color: color-mix(in srgb, var(--pw-primary) 70%, transparent);
+}
+.pw-app :is(.pw-segment,.pw-material-options) { padding: 4px; }
+.pw-glass-high :is(.pw-segment,.pw-material-options) {
+  background: color-mix(in srgb, var(--pw-primary) 7%, transparent);
+  box-shadow: inset 0 1px 3px rgba(38,69,79,.06);
+}
+.pw-glass-high :is(.pw-segment button,.pw-material-options button)[aria-pressed=true] {
+  background: color-mix(in srgb, var(--pw-surface) 84%, transparent);
+  box-shadow: var(--pw-glass-edge), 0 2px 8px rgba(38,69,79,.09);
+}
+.pw-glass-high .pw-calendar-grid button[aria-pressed=true] { box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 3px 9px color-mix(in srgb, var(--pw-primary) 25%, transparent); }
+.pw-glass-high .pw-calendar { border-bottom-color: color-mix(in srgb, var(--pw-primary) 12%, transparent); }
+.pw-app .pw-material-heading { flex-wrap: wrap; }
+
+.pw-app:is(.pw-glass-high,.pw-glass-lite) .pw-liquid-nav { max-width: calc(100vw - 24px); }
+.pw-app:is(.pw-glass-high,.pw-glass-lite) .pw-liquid-nav .glass {
+  border: 1px solid rgba(255,255,255,.82);
+  background: linear-gradient(160deg, rgba(255,255,255,.3), transparent 50%), color-mix(in srgb, var(--pw-surface) 36%, transparent);
+  box-shadow: inset 0 2px 1px rgba(255,255,255,.85), inset 0 -2px 2px rgba(91,128,147,.18), 0 12px 32px rgba(38,69,79,.16), 0 2px 6px rgba(38,69,79,.06) !important;
+}
+.pw-app .pw-liquid-nav .glass__warp {
+  filter: none !important;
+  -webkit-backdrop-filter: blur(12px) saturate(145%) !important;
+  backdrop-filter: blur(12px) saturate(145%) !important;
+}
+@supports (backdrop-filter: url('#pw-control-refraction')) and (not (-webkit-touch-callout: none)) {
+  .pw-app .pw-liquid-nav .glass__warp {
+    backdrop-filter: blur(12px) saturate(145%) url('#pw-control-refraction') !important;
+  }
+}
+.pw-app:is(.pw-glass-high,.pw-glass-lite) .pw-liquid-nav .pw-bottom-nav { width: min(calc(100vw - 46px), 790px); gap: 4px; }
+.pw-app .pw-bottom-nav > button {
+  color: var(--pw-ink);
+  border-radius: 23px;
+  min-height: 58px;
+  transition: background-color .18s ease, color .18s ease, box-shadow .18s ease, scale .12s ease;
+}
+.pw-app:is(.pw-glass-high,.pw-glass-lite) .pw-bottom-nav > button[aria-current=page] {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--pw-surface) 74%, transparent), color-mix(in srgb, var(--pw-primary) 14%, transparent));
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.85), 0 2px 5px rgba(38,69,79,.07);
+  color: var(--pw-primary-strong);
+}
+.pw-app:is(.pw-glass-high,.pw-glass-lite) .pw-bottom-nav > button:focus-visible { outline-offset: -3px; }
+.pw-dialog { border-radius: 26px !important; }
+.pw-dialog:is(.pw-dialog-glass-lite,.pw-dialog-glass-high) {
+  border: 1px solid color-mix(in srgb, var(--pw-surface) 85%, transparent) !important;
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.65), 0 28px 80px rgba(24,53,66,.22) !important;
+}
+
+.pw-app.pw-theme-night:is(.pw-glass-high,.pw-glass-lite) {
+  --pw-glass-surface: color-mix(in srgb, var(--pw-surface) 72%, transparent);
+  --pw-glass-surface-strong: color-mix(in srgb, var(--pw-surface) 88%, transparent);
+  --pw-glass-border: rgba(200,230,233,.14);
+  --pw-glass-edge: inset 0 1px 1px rgba(220,244,246,.12), inset 0 -1px 1px rgba(0,0,0,.2);
+}
+.pw-app.pw-theme-night.pw-glass-high { background: radial-gradient(ellipse at 10% 30%, #1e4444, transparent 65%), radial-gradient(ellipse at 95% 80%, #243a50, transparent 60%), #141e26; }
+.pw-theme-night.pw-glass-high::before,.pw-theme-night.pw-glass-high::after { opacity: .16; }
+.pw-theme-night.pw-glass-high :is(.pw-workspace > .pw-rail,.pw-workspace > .pw-content,.pw-inspector,.pw-inbox,.pw-source-page,.pw-single-panel > .pw-disclosure,.pw-content-toolbar) { background-image: none; }
+.pw-app.pw-theme-night .pw-liquid-nav .glass { background: color-mix(in srgb, var(--pw-surface) 78%, transparent); border-color: var(--pw-glass-border); box-shadow: var(--pw-glass-edge), 0 12px 32px rgba(0,0,0,.24) !important; }
+.pw-app.pw-theme-night:is(.pw-glass-high,.pw-glass-lite) .pw-bottom-nav > button[aria-current=page] {
+  color: var(--pw-ink);
+  background: color-mix(in srgb, var(--pw-primary) 32%, var(--pw-surface));
+  box-shadow: var(--pw-glass-edge);
+}
+
+@media (max-width:1099px) {
+  .pw-app .pw-main { padding: 20px 20px 0; }
+  .pw-app .pw-workspace { gap: 12px; }
+  .pw-app .pw-course-workspace { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width:699px) {
+  .pw-app .pw-main { padding: 14px 12px 0; }
+  .pw-glass-high :is(.pw-workspace > .pw-content,.pw-inbox,.pw-source-page) { border-radius: 20px; }
+  .pw-app .pw-workspace { gap: 0; }
+  .pw-app .pw-content-toolbar { padding: 14px 12px; }
+  .pw-app:is(.pw-glass-high,.pw-glass-lite) .pw-liquid-nav .pw-bottom-nav { width: calc(100vw - 32px); gap: 0; }
+  .pw-app .pw-bottom-nav > button { border-radius: 20px; min-height: 58px; padding-inline: 0; }
+  .pw-app .pw-disclosure-toggle { min-height: 68px; }
+  .pw-glass-high::before { width: 140vw; left: -80vw; }
+  .pw-glass-high::after { width: 150vw; right: -90vw; }
+}
+
+.pw-app.pw-reduce-transparency::before,.pw-app.pw-reduce-transparency::after { display: none; }
+.pw-app.pw-reduce-transparency :is(.pw-workspace > .pw-rail,.pw-workspace > .pw-content,.pw-inspector,.pw-inbox,.pw-source-page,.pw-single-panel > .pw-disclosure) {
+  background: var(--pw-surface) !important;
+  border-color: var(--pw-line);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.pw-app.pw-reduce-transparency .pw-workspace { background: transparent !important; }
+@media (prefers-reduced-transparency:reduce) {
+  .pw-app.pw-glass-high { background: var(--pw-bg); }
+  .pw-glass-high::before,.pw-glass-high::after { display: none; }
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  .pw-app.pw-glass-high { --pw-glass-surface: var(--pw-surface); --pw-glass-surface-strong: var(--pw-surface); }
+  .pw-app .pw-liquid-nav .glass,.pw-dialog:is(.pw-dialog-glass-high,.pw-dialog-glass-lite) { background: var(--pw-surface) !important; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .pw-app:is(.pw-glass-high,.pw-glass-lite),.pw-app:is(.pw-glass-high,.pw-glass-lite) *,.pw-dialog { animation: none !important; transition: none !important; }
+  .pw-app:is(.pw-glass-high,.pw-glass-lite) .pw-bottom-nav > button:is(:hover,:active) { transform: none; }
+}
+
+.pw-app { --pw-panel-radius: 32px; }
+.pw-glass-definitions { position: absolute; width: 0; height: 0; pointer-events: none; }
+.pw-page-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-shrink: 0; }
+.pw-heading-actions { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 12px; }
+.pw-heading-actions > .pw-button { min-height: 42px; }
+.pw-weather-capsule { gap: 8px; white-space: nowrap; }
+.pw-weather-capsule strong { font-size:var(--pw-text-title); font-variant-numeric: tabular-nums; }
+.pw-weather-capsule small { color: var(--pw-muted); font-size:var(--pw-text-caption); }
+.pw-weather-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pw-weather-heading h2 { font-size:var(--pw-text-title); font-weight: 600; }
+.pw-weather-summary { display: flex; align-items: center; gap: 14px; padding: 18px 0; }
+.pw-weather-summary > strong { font-size:var(--pw-text-display); font-weight: 600; font-variant-numeric: tabular-nums; }
+.pw-weather-summary > strong > span { font-size:var(--pw-text-section); font-weight: 400; }
+.pw-weather-summary > span { color: var(--pw-muted); font-size:var(--pw-text-body); }
+.pw-weather-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0; }
+.pw-weather-facts dt { font-size:var(--pw-text-caption); color: var(--pw-muted); }
+.pw-weather-facts dd { font-size:var(--pw-text-title); margin: 6px 0 0; font-variant-numeric: tabular-nums; }
+.pw-weather-popover > p { margin: 20px 0 0; font-size:var(--pw-text-caption); line-height: 1.8; color: var(--pw-muted); }
+@media (max-width: 479px) {
+  .pw-page-heading:has(.pw-heading-actions) { flex-wrap: wrap; gap: 12px; }
+  .pw-heading-actions { flex: 1 0 100%; justify-content: space-between; gap: 8px; }
+  .pw-weather-capsule { padding-inline: 10px; gap: 6px; }
+}
+.pw-dock-anchor {
+  position: fixed;
+  z-index: 30;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(calc(100% - 24px), 808px);
+  height: 72px;
+  isolation: isolate;
+}
+.pw-dock-anchor > .pw-bottom-nav {
+  position: static;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--pw-line);
+  border-radius: var(--pw-panel-radius);
+  padding: 6px 8px;
+  gap: 4px;
+  background: var(--pw-surface);
+}
+.pw-dock-anchor .pw-liquid-nav { width: 100%; max-width: none; }
+.pw-dock-anchor > :not(.pw-liquid-nav):not(.pw-bottom-nav) { width: 100% !important; height: 100% !important; }
+.pw-app .pw-dock-anchor .pw-liquid-nav .pw-bottom-nav { width: 100%; }
+.pw-app .pw-dock-anchor .glass { box-sizing: border-box; }
+.pw-app :is(.pw-workspace,.pw-inbox,.pw-source-page,.pw-inspector,.pw-workspace > .pw-rail,.pw-workspace > .pw-content,.pw-single-panel > .pw-disclosure,.pw-source-page > .pw-disclosure) {
+  border-radius: var(--pw-panel-radius);
+}
+.pw-app :is(.pw-inbox,.pw-source-page,.pw-inspector,.pw-workspace > .pw-rail,.pw-workspace > .pw-content,.pw-single-panel > .pw-disclosure) {
+  overflow: hidden;
+}
+.pw-app .pw-single-panel { overflow: visible; }
+.pw-dialog { border-radius: 32px !important; }
+.pw-urgent-title { margin-top: 12px !important; font-size: clamp(20px, 2vw, 26px); line-height: 1.5; font-weight: 600; letter-spacing: -.025em; overflow-wrap: anywhere; }
+.pw-calendar-options { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 4px 0; }
+.pw-calendar-options > span { font-size:var(--pw-text-caption); color: var(--pw-muted); }
+.pw-calendar-options .pw-segment { display: flex; }
+.pw-calendar-options .pw-segment button { min-height: 36px; min-width: 64px; }
+.pw-inline-calendar { padding: 0 20px 18px; }
+.pw-calendar-trigger { width: auto; gap: 2px; padding-inline: 8px; }
+.pw-floating-calendar {
+  z-index: 45;
+  width: min(332px, calc(100vw - 32px));
+  max-height: var(--radix-popover-content-available-height);
+  overflow: auto;
+  padding: 20px;
+  border-radius: var(--pw-panel-radius);
+  background: var(--pw-surface);
+  border: 1px solid var(--pw-line);
+  box-shadow: 0 18px 52px rgba(24,53,66,.18);
+  transform-origin: var(--radix-popover-content-transform-origin);
+}
+.pw-floating-calendar .pw-calendar-grid button,.pw-inline-calendar .pw-calendar-grid button { min-height: 36px; }
+.pw-floating-calendar .pw-calendar { width: 100%; }
+.pw-app:is(.pw-glass-high,.pw-glass-lite):not(.pw-reduce-transparency) .pw-floating-calendar {
+  background: linear-gradient(140deg, rgba(255,255,255,.25), transparent 55%), var(--pw-glass-surface);
+  border-color: var(--pw-glass-border);
+  box-shadow: var(--pw-glass-edge), 0 18px 52px rgba(24,53,66,.18);
+  -webkit-backdrop-filter: blur(24px) saturate(155%);
+  backdrop-filter: blur(24px) saturate(155%);
+}
+.pw-app.pw-glass-high:not(.pw-reduce-transparency) :is(.pw-urgent,.pw-list-foot,.pw-task-list-heading) {
+  background: color-mix(in srgb, var(--pw-primary) 6%, transparent);
+}
+.pw-app .pw-urgent { border-radius: 24px; }
+.pw-app.pw-glass-high:not(.pw-reduce-transparency) .pw-urgent { box-shadow: var(--pw-glass-edge); }
+.pw-app:is(.pw-glass-high,.pw-glass-lite):not(.pw-reduce-transparency) button:not(.pw-status-tab,.pw-course-tile,.pw-course-days button[aria-pressed=false],.pw-bottom-nav > button,.pw-timeline button,.pw-timeline-check,.pw-calendar-grid button[aria-pressed=false],.pw-weather-box,.pw-platforms button,.pw-inbox-item,.pw-fab),
+.pw-dialog:is(.pw-dialog-glass-high,.pw-dialog-glass-lite):not(.pw-reduce-transparency) button {
+  background-image: radial-gradient(ellipse at var(--pw-glass-x, 30%) var(--pw-glass-y, 0%), var(--pw-control-light), transparent 72%), linear-gradient(160deg, var(--pw-control-light), transparent 48%);
+  background-color: var(--pw-control-fill);
+  border-color: color-mix(in srgb, var(--pw-primary) 18%, transparent);
+  box-shadow: inset 0 1px 1px var(--pw-control-rim), inset 0 0 0 1px var(--pw-control-light), inset 0 -2px 2px color-mix(in srgb, var(--pw-primary) 16%, transparent), var(--pw-control-shadow);
+  -webkit-backdrop-filter: blur(var(--pw-control-blur)) saturate(155%);
+  backdrop-filter: blur(var(--pw-control-blur)) saturate(155%);
+  transition: background-color var(--pw-motion-state,180ms) ease, box-shadow var(--pw-motion-state,180ms) ease, scale var(--pw-motion-fast,120ms) var(--pw-motion-ease,ease);
+}
+.pw-app :is(.pw-button,.pw-icon,.pw-text-button) { border-radius: 20px; }
+.pw-app :is(.pw-icon,.pw-text-button) { min-height: 36px; }
+.pw-app .pw-disclosure-toggle { border-radius: 31px; }
+.pw-app:is(.pw-glass-high,.pw-glass-lite):not(.pw-reduce-transparency) button:is([aria-pressed=true],[aria-current=page]):not(.pw-status-tab,.pw-course-tile,.pw-course-days button[aria-pressed=false],.pw-bottom-nav > button,.pw-timeline button,.pw-weather-box,.pw-platforms button,.pw-inbox-item,.pw-fab) {
+  --pw-control-hover-tint: 24%;
+  color: var(--pw-ink);
+  background-color: color-mix(in srgb, var(--pw-primary) 20%, var(--pw-control-fill));
+  box-shadow: inset 0 1px 1px var(--pw-control-rim), inset 0 0 0 1px color-mix(in srgb, var(--pw-primary) 24%, transparent), var(--pw-control-shadow);
+}
+.pw-app:is(.pw-glass-high,.pw-glass-lite):not(.pw-reduce-transparency) .pw-button.pw-primary,
+.pw-dialog:is(.pw-dialog-glass-high,.pw-dialog-glass-lite):not(.pw-reduce-transparency) .pw-button.pw-primary {
+  --pw-control-hover-tint: 32%;
+  color: var(--pw-ink);
+  background-color: color-mix(in srgb, var(--pw-primary) 24%, transparent);
+  box-shadow: inset 0 2px 1px var(--pw-control-rim), inset 0 0 0 1px var(--pw-control-light), inset 0 -2px 2px color-mix(in srgb, var(--pw-primary) 28%, transparent), var(--pw-control-shadow);
+}
+.pw-app .pw-calendar-grid button[aria-pressed=true] {
+  font-weight: 700;
+}
+.pw-app .pw-calendar-grid button { min-height: 36px; }
+.pw-app .pw-calendar-grid button[aria-pressed=false] { background: transparent; box-shadow: none; }
+.pw-app .pw-timeline > li.pw-selected { background: color-mix(in srgb, var(--pw-primary) 6%, transparent); }
+@media (hover:hover) {
+  .pw-app .pw-calendar-grid button[aria-pressed=false]:hover,
+  .pw-app .pw-timeline > li:not(.pw-selected):has(.pw-entry:hover) { background: color-mix(in srgb, var(--pw-primary) 4%, transparent); }
+}
+.pw-app:is(.pw-glass-high,.pw-glass-lite):not(.pw-reduce-transparency) .pw-toggle[aria-checked=true] { background-color: var(--pw-primary); }
+.pw-app:is(.pw-glass-high,.pw-glass-lite):not(.pw-reduce-transparency) .pw-timeline-check > span { background: var(--pw-surface); }
+.pw-app:is(.pw-glass-high,.pw-glass-lite):not(.pw-reduce-transparency) .pw-timeline-check[aria-checked=true] > span { background: var(--pw-primary); }
+.pw-theme-night:is(.pw-glass-high,.pw-glass-lite) button { --pw-glass-highlight: rgba(230,250,255,.16); }
+@supports (backdrop-filter: url('#pw-control-refraction')) and (not (-webkit-touch-callout: none)) {
+  .pw-app:is(.pw-glass-high,.pw-glass-lite):not(.pw-reduce-transparency) button:not(.pw-status-tab,.pw-course-tile,.pw-course-days button[aria-pressed=false],.pw-bottom-nav > button,.pw-timeline button,.pw-timeline-check,.pw-calendar-grid button[aria-pressed=false],.pw-weather-box,.pw-platforms button,.pw-inbox-item,.pw-fab),
+  .pw-dialog:is(.pw-dialog-glass-high,.pw-dialog-glass-lite):not(.pw-reduce-transparency) button {
+    backdrop-filter: blur(var(--pw-control-blur)) saturate(155%) url('#pw-control-refraction');
+  }
+}
+@media (hover:hover) {
+  .pw-app:is(.pw-glass-high,.pw-glass-lite):not(.pw-reduce-transparency) button:not(:disabled):not(.pw-status-tab,.pw-course-tile,.pw-course-days button[aria-pressed=false],.pw-bottom-nav > button,.pw-timeline button,.pw-timeline-check,.pw-calendar-grid button,.pw-weather-box,.pw-platforms button,.pw-inbox-item,.pw-fab):hover,
+  .pw-dialog:is(.pw-dialog-glass-high,.pw-dialog-glass-lite):not(.pw-reduce-transparency) button:not(:disabled):hover {
+    background-color: color-mix(in srgb, var(--pw-primary) var(--pw-control-hover-tint,16%), var(--pw-control-fill));
+    box-shadow: inset 0 2px 2px var(--pw-control-rim), inset 0 0 0 1px var(--pw-control-light), inset 0 -1px 2px color-mix(in srgb, var(--pw-primary) 24%, transparent), var(--pw-control-shadow);
+  }
+}
+@media (min-width:700px) {
+  .pw-app .pw-main { min-height: 0; height: calc(100dvh - 106px - env(safe-area-inset-bottom)); }
+  .pw-app .pw-settings-main { height: auto; min-height: calc(100dvh - 106px - env(safe-area-inset-bottom)); }
+  .pw-app :is(.pw-workspace > .pw-content,.pw-workspace > .pw-rail,.pw-inspector,.pw-inbox,.pw-source-page) { overflow: auto; }
+  .pw-app .pw-calendar-dropdown-layout { grid-template-columns: minmax(0,1fr) 310px; }
+}
+@media (min-width:700px) and (max-width:1099px) {
+  .pw-app .pw-calendar-dropdown-layout { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width:699px) {
+  .pw-dock-anchor { height: 66px; bottom: calc(12px + env(safe-area-inset-bottom)); }
+  .pw-dock-anchor > .pw-bottom-nav { padding: 3px; }
+  .pw-app .pw-dock-anchor .pw-bottom-nav { gap: 0; }
+  .pw-app .pw-schedule-workspace .pw-content-toolbar { padding: 14px 16px; }
+  .pw-app .pw-urgent-title { font-size:var(--pw-text-time); }
+  .pw-app .pw-content-toolbar { position: static; }
+  .pw-app .pw-calendar-grid { gap: 5px; }
+  .pw-app .pw-page-heading { margin-bottom: 16px; }
+}
+.pw-app.pw-reduce-transparency .pw-floating-calendar { background: var(--pw-surface); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.pw-app:is(.pw-glass-high,.pw-glass-lite):not(.pw-reduce-transparency) .pw-bottom-nav > button {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.pw-app:is(.pw-glass-high,.pw-glass-lite):not(.pw-reduce-transparency) .pw-bottom-nav > button:not([aria-current=page]) {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--pw-control-light) 42%, transparent), transparent 65%);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--pw-control-rim) 50%, transparent);
+}
+.pw-app .pw-disclosure-trigger { border-radius: 31px; }
+.pw-app .pw-urgent-title { color: var(--pw-ink); }
+.pw-app .pw-inline-calendar .pw-calendar { padding-bottom: 0; border-bottom: 0; }
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  .pw-app:is(.pw-glass-high,.pw-glass-lite) .pw-floating-calendar { background: var(--pw-surface); }
+  :is(.pw-app,.pw-dialog) { --pw-control-fill: var(--pw-surface); }
+  .pw-app:is(.pw-glass-high,.pw-glass-lite) button.pw-primary,
+  .pw-dialog:is(.pw-dialog-glass-high,.pw-dialog-glass-lite) button.pw-primary {
+    background-color: var(--pw-primary-soft);
+  }
+}
+
+/* Unified glass material for the compact weather/date boxes, platform and source cards, and inbox items. */
+.pw-app:is(.pw-glass-high,.pw-glass-lite):not(.pw-reduce-transparency) :is(.pw-weather-box,.pw-date-box,.pw-platforms button,.pw-source-card,.pw-inbox-list > li) {
+  background:
+    radial-gradient(130% 90% at var(--pw-glass-x,30%) var(--pw-glass-y,0%),rgba(255,255,255,.15),transparent 56%),
+    linear-gradient(150deg,rgba(255,255,255,.13),transparent 60%),
+    var(--pw-glass-surface);
+  border-color: var(--pw-glass-border);
+  box-shadow: var(--pw-glass-edge),0 4px 12px rgba(38,69,79,.05);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+}
+.pw-app:is(.pw-glass-high,.pw-glass-lite):not(.pw-reduce-transparency) :is(.pw-weather-box,.pw-platforms button,.pw-inbox-list > li):hover {
+  background:
+    radial-gradient(130% 90% at var(--pw-glass-x,30%) var(--pw-glass-y,0%),rgba(255,255,255,.22),transparent 56%),
+    linear-gradient(150deg,rgba(255,255,255,.18),transparent 60%),
+    var(--pw-glass-surface);
+  border-color: color-mix(in srgb,var(--pw-primary) 20%,transparent);
+  box-shadow: var(--pw-glass-edge),0 6px 16px rgba(38,69,79,.08);
+}
+.pw-app:is(.pw-glass-high,.pw-glass-lite):not(.pw-reduce-transparency) .pw-platforms button[aria-pressed=true] {
+  background:
+    radial-gradient(130% 90% at var(--pw-glass-x,30%) var(--pw-glass-y,0%),rgba(255,255,255,.15),transparent 56%),
+    color-mix(in srgb,var(--pw-primary) 12%,transparent);
+  border-color: color-mix(in srgb,var(--pw-primary) 45%,transparent);
+}
+.pw-app:is(.pw-glass-high,.pw-glass-lite):not(.pw-reduce-transparency) :is(.pw-inbox-item,.pw-inbox-list > li .pw-timeline-check) {
+  background: transparent;
+  background-image: none;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.pw-app:is(.pw-glass-high,.pw-glass-lite):not(.pw-reduce-transparency) .pw-inbox-item:hover {
+  background: transparent;
+  background-image: none;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.pw-app:is(.pw-glass-high,.pw-glass-lite):not(.pw-reduce-transparency) .pw-fab {
+  background:
+    radial-gradient(circle at 32% 24%,rgba(255,255,255,.5),transparent 58%),
+    linear-gradient(155deg,color-mix(in srgb,var(--pw-primary) 78%,white),var(--pw-primary));
+  border-color: color-mix(in srgb,var(--pw-primary) 55%,transparent);
+  color: var(--pw-on-primary);
+  box-shadow: var(--pw-glass-edge),0 14px 34px color-mix(in srgb,var(--pw-primary) 34%,transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+}
+
+/* Weather and date cards keep their accent tints while floating above content. */
+.pw-app:is(.pw-glass-high,.pw-glass-lite):not(.pw-reduce-transparency) .pw-main .pw-weather-box {
+  background:
+    radial-gradient(120% 120% at 100% 0%,color-mix(in srgb,var(--pw-sky-soft) 58%,transparent),transparent 56%),
+    linear-gradient(150deg,rgba(255,255,255,.2),transparent 62%),
+    var(--pw-glass-surface-strong);
+  border-color: var(--pw-glass-border);
+  box-shadow: var(--pw-glass-edge),0 8px 20px rgba(38,69,79,.08);
+}
+.pw-app:is(.pw-glass-high,.pw-glass-lite):not(.pw-reduce-transparency) .pw-main .pw-date-box {
+  background:
+    radial-gradient(120% 120% at 0% 0%,color-mix(in srgb,var(--pw-primary) 18%,transparent),transparent 58%),
+    linear-gradient(150deg,rgba(255,255,255,.2),transparent 62%),
+    var(--pw-glass-surface-strong);
+  border-color: var(--pw-glass-border);
+  box-shadow: var(--pw-glass-edge),0 8px 20px rgba(38,69,79,.08);
+}
+.pw-app:is(.pw-glass-high,.pw-glass-lite):not(.pw-reduce-transparency) .pw-main .pw-weather-place {
+  border-color: var(--pw-glass-border);
+  background: color-mix(in srgb,var(--pw-surface) 40%,transparent);
+}

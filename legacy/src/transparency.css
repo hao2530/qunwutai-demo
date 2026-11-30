@@ -1,0 +1,34 @@
+.pw-transparency-settings { display: grid; gap: 6px; min-width: 0; }
+.pw-transparency-label { display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: var(--pw-text-body); }
+.pw-transparency-label output { min-width: 4ch; text-align: right; color: var(--pw-muted); font-variant-numeric: tabular-nums; }
+.pw-transparency-settings input[type=range] { appearance: none; -webkit-appearance: none; width: 100%; height: 44px; margin: 0; padding: 0; background: transparent; cursor: pointer; accent-color: var(--pw-primary); border: 0; border-radius: 8px; }
+.pw-transparency-settings input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 6px; background: linear-gradient(to right,var(--pw-primary) 0 var(--pw-range-progress),var(--pw-line-strong) var(--pw-range-progress) 100%); }
+.pw-transparency-settings input[type=range]::-moz-range-track { height: 6px; border-radius: 6px; background: var(--pw-line-strong); }
+.pw-transparency-settings input[type=range]::-moz-range-progress { height: 6px; border-radius: 6px; background: var(--pw-primary); }
+.pw-transparency-settings input[type=range]::-webkit-slider-thumb { appearance: none; -webkit-appearance: none; width: 22px; height: 22px; margin-top: -8px; border: 3px solid var(--pw-primary); border-radius: 50%; background: var(--pw-surface); box-shadow: 0 2px 6px color-mix(in srgb,var(--pw-ink) 18%,transparent); }
+.pw-transparency-settings input[type=range]::-moz-range-thumb { box-sizing: border-box; width: 22px; height: 22px; border: 3px solid var(--pw-primary); border-radius: 50%; background: var(--pw-surface); box-shadow: 0 2px 6px color-mix(in srgb,var(--pw-ink) 18%,transparent); }
+.pw-transparency-settings input[type=range]:focus-visible { outline: 2px solid var(--pw-primary); outline-offset: 3px; }
+.pw-transparency-settings input[type=range]:disabled { cursor: not-allowed; opacity: .45; }
+
+:is(.pw-app.pw-personalized,.pw-dialog):is(.pw-glass-high,.pw-glass-lite,.pw-dialog-glass-high,.pw-dialog-glass-lite) {
+  --pw-material-depth: 76%;
+  --pw-material-strong-depth: 68%;
+  --pw-material-control-depth: 64%;
+  --pw-glass-surface: color-mix(in srgb,var(--pw-surface) calc(100% - var(--pw-material-amount,1) * var(--pw-material-depth)),transparent);
+  --pw-glass-surface-strong: color-mix(in srgb,var(--pw-surface) calc(100% - var(--pw-material-amount,1) * var(--pw-material-strong-depth)),transparent);
+  --pw-control-fill: color-mix(in srgb,var(--pw-surface) calc(100% - var(--pw-material-amount,1) * var(--pw-material-control-depth)),transparent);
+}
+:is(.pw-app.pw-personalized,.pw-dialog):is(.pw-glass-lite,.pw-dialog-glass-lite) { --pw-material-depth: 48%; --pw-material-strong-depth: 40%; --pw-material-control-depth: 36%; }
+:is(.pw-app.pw-personalized,.pw-dialog):is(.pw-theme-night,.pw-theme-arknights,.pw-theme-zsxj) { --pw-material-depth: 28%; --pw-material-strong-depth: 12%; --pw-material-control-depth: 24%; }
+.pw-app:is(.pw-glass-high,.pw-glass-lite):not(.pw-reduce-transparency) :is(.pw-single-panel > .pw-disclosure,.pw-source-page,.pw-source-card,.pw-platforms button,.pw-inbox-list > li,.pw-floating-calendar) { background: var(--pw-glass-surface) !important; }
+.pw-app:is(.pw-glass-high,.pw-glass-lite):not(.pw-reduce-transparency) .pw-disclosure-content { background: transparent; }
+.pw-app:is(.pw-glass-high,.pw-glass-lite):not(.pw-reduce-transparency) .pw-main :is(.pw-date-box,.pw-weather-box) { background-color: var(--pw-glass-surface-strong) !important; }
+.pw-app:is(.pw-glass-high,.pw-glass-lite):not(.pw-reduce-transparency) .pw-liquid-nav .glass { background: var(--pw-control-fill) !important; }
+.pw-dialog:is(.pw-dialog-glass-high,.pw-dialog-glass-lite):not(.pw-reduce-transparency) { background: var(--pw-glass-surface-strong) !important; }
+:is(.pw-app.pw-glass-high,.pw-app.pw-glass-lite,.pw-dialog.pw-dialog-glass-high,.pw-dialog.pw-dialog-glass-lite):not(.pw-reduce-transparency) .pw-button.pw-primary { background-color: color-mix(in srgb,var(--pw-primary) 24%,var(--pw-control-fill)); }
+.pw-app.pw-reduce-transparency :is(.pw-single-panel > .pw-disclosure,.pw-source-page,.pw-source-card,.pw-platforms button,.pw-inbox-list > li,.pw-floating-calendar,.pw-main .pw-date-box,.pw-main .pw-weather-box),.pw-dialog.pw-reduce-transparency { background: var(--pw-surface) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+.pw-export-panel { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.pw-export-panel .pw-export-icon { margin: 0; flex-shrink: 0; }
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  :is(.pw-app,.pw-dialog) { --pw-material-amount: 0 !important; }
+}

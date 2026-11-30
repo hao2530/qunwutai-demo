@@ -1,0 +1,90 @@
+.ds-glass-nav {
+  --ds-glass-color: var(--ds-surface-high);
+
+  position: fixed;
+  z-index: 1100;
+  right: var(--ds-space-4);
+  bottom: max(var(--ds-space-4), env(safe-area-inset-bottom));
+  left: var(--ds-space-4);
+  width: fit-content;
+  max-width: calc(100% - var(--ds-space-8));
+  margin-inline: auto;
+  padding: var(--ds-space-2);
+  overflow: hidden;
+  isolation: isolate;
+  border: var(--ds-border) solid var(--ds-outline-variant);
+  border-radius: var(--ds-shape-full);
+  background: var(--ds-glass-color);
+  box-shadow: var(--ds-shadow);
+}
+
+.ds-glass-nav.is-glass {
+  background: color-mix(in srgb, var(--ds-glass-color) calc(var(--ds-glass-alpha) * 100%), transparent);
+  backdrop-filter: blur(24px) saturate(125%);
+}
+
+.ds-glass-nav .ds-glass-layer {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.ds-glass-nav .ds-glass-optics {
+  position: absolute !important;
+  z-index: -1;
+  inset: 0 !important;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  pointer-events: none;
+  transform: none !important;
+}
+
+.ds-glass-nav .glass {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit !important;
+  box-shadow: none !important;
+}
+
+.ds-glass-nav .ds-glass-spacer {
+  display: block;
+  width: var(--ds-target);
+  height: var(--ds-target);
+}
+
+.ds-glass-nav .ds-navigation-content {
+  display: flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .ds-glass-nav.is-glass {
+    background: var(--ds-glass-color);
+  }
+
+  .ds-glass-nav .ds-glass-layer {
+    display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .ds-glass-nav,
+  .ds-glass-nav.is-glass,
+  .ds-glass-nav.is-solid {
+    background: Canvas;
+    color: CanvasText;
+    border-color: CanvasText;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+
+  .ds-glass-nav .ds-glass-layer {
+    display: none;
+  }
+}

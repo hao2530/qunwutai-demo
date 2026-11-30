@@ -1,0 +1,247 @@
+:root {
+  --pw-font-system: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --pw-text-caption: 0.75rem;
+  --pw-text-body: 0.875rem;
+  --pw-text-title: 1rem;
+  --pw-text-section: 1.125rem;
+  --pw-text-time: 1.25rem;
+  --pw-text-heading: 1.5rem;
+  --pw-text-page: 1.75rem;
+  --pw-text-metric: 2rem;
+  --pw-text-display: 2.5rem;
+  --pw-leading-body: 1.6;
+  --pw-leading-label: 1.4;
+  --pw-space-1: 4px;
+  --pw-space-2: 8px;
+  --pw-space-3: 12px;
+  --pw-space-4: 16px;
+  --pw-space-6: 24px;
+  --pw-icon-small: 16px;
+  --pw-icon-default: 20px;
+  --pw-control-height: 40px;
+}
+
+:is(.pw-app.pw-personalized, .pw-dialog.pw-dialog, .pw-floating-calendar) {
+  font-family: var(--pw-user-font, var(--pw-font-system));
+  font-size: var(--pw-text-body);
+  line-height: var(--pw-leading-body);
+}
+
+:is(.pw-app, .pw-dialog, .pw-floating-calendar) :is(button, input, textarea, select) {
+  font-family: inherit;
+}
+
+:is(.pw-app, .pw-dialog) :is(h1, h2, h3) {
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.pw-app .pw-main .pw-page-heading h1 {
+  font-size: var(--pw-text-page);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+:is(.pw-app, .pw-dialog) .lucide,
+.pw-floating-calendar .lucide {
+  display: block;
+  flex-shrink: 0;
+  stroke-width: 1.75;
+}
+
+:is(.pw-app, .pw-dialog) :is(.pw-button, .pw-text-button, .pw-segment > button) {
+  min-height: var(--pw-control-height);
+  gap: var(--pw-space-2);
+  font-size: var(--pw-text-body);
+  line-height: var(--pw-leading-label);
+}
+
+:is(.pw-app, .pw-dialog) .pw-icon {
+  width: var(--pw-control-height);
+  height: var(--pw-control-height);
+}
+
+:is(.pw-app, .pw-dialog) :is(.pw-button, .pw-text-button, .pw-icon, .pw-segment) .lucide {
+  width: var(--pw-icon-small);
+  height: var(--pw-icon-small);
+}
+
+.pw-dialog > [data-slot=dialog-close] {
+  top: var(--pw-space-2);
+  right: var(--pw-space-2);
+  display: grid;
+  place-items: center;
+  width: var(--pw-control-height);
+  height: var(--pw-control-height);
+  border-radius: 12px;
+}
+
+.pw-dialog [data-slot=dialog-title] {
+  padding-inline: var(--pw-space-6);
+  line-height: var(--pw-leading-label);
+}
+
+.pw-dialog :is(.pw-form > label, .pw-form-grid > label) {
+  font-size: var(--pw-text-body);
+}
+
+.pw-app :is(.pw-disclosure-icon, .pw-setting-icon, .pw-nav-icon) {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.pw-app :is(.pw-disclosure-icon, .pw-setting-icon, .pw-nav-icon) .lucide {
+  width: var(--pw-icon-default);
+  height: var(--pw-icon-default);
+}
+
+.pw-app :is(.pw-entry-meta, .pw-inbox-meta, .pw-theme-actions, .pw-toolbar-actions) {
+  gap: var(--pw-space-2);
+}
+
+.pw-app :is(.pw-entry-meta, .pw-inbox-meta) {
+  line-height: var(--pw-leading-label);
+}
+
+.pw-app :is(.pw-entry-title, .pw-inbox-title) {
+  font-size: var(--pw-text-title);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: normal;
+}
+
+.pw-app .pw-course-workspace .pw-course-tile strong {
+  font-size: var(--pw-text-body);
+  line-height: var(--pw-leading-label);
+}
+
+.pw-app :is(.pw-time, .pw-date-box, .pw-weather-box, .pw-calendar-grid, .pw-course-weekbar, .pw-course-time, .pw-inbox-deadline, .pw-data-row, .pw-data-legend) {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.pw-app .pw-timeline .pw-time {
+  gap: var(--pw-space-1);
+}
+
+.pw-app .pw-timeline .pw-time small {
+  margin-top: 0;
+  line-height: var(--pw-leading-label);
+  letter-spacing: normal;
+  white-space: nowrap;
+}
+
+.pw-app .pw-timeline .pw-entry {
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: var(--pw-space-4);
+}
+
+.pw-app :is(.pw-setting-title, .pw-source-header, .pw-connection, .pw-disclosure-trigger) {
+  gap: var(--pw-space-3);
+}
+
+.pw-app :is(.pw-disclosure-copy, .pw-source-header > div, .pw-connection > div, .pw-field-row > label) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.pw-app .pw-toggle {
+  flex-shrink: 0;
+}
+
+:is(.pw-app, .pw-dialog) :is(input:not([type=checkbox], [type=radio], [type=color], [type=range]), select) {
+  min-height: var(--pw-control-height);
+  min-width: 0;
+  max-width: 100%;
+}
+
+:is(.pw-app, .pw-dialog) :is(input, textarea) {
+  caret-color: var(--pw-primary);
+}
+
+.pw-app .pw-bottom-nav > button {
+  font-size: var(--pw-text-caption);
+  line-height: var(--pw-leading-label);
+  gap: var(--pw-space-2);
+}
+
+.pw-app .pw-nav-icon {
+  width: var(--pw-icon-default);
+  height: var(--pw-icon-default);
+}
+
+.pw-app .pw-bottom-nav > button[aria-current=page] .lucide {
+  stroke-width: 2;
+}
+
+.pw-app .pw-badge {
+  min-width: 20px;
+  height: 20px;
+  line-height: 1;
+}
+
+@media (max-width: 699px) {
+  :root {
+    --pw-control-height: 44px;
+  }
+
+  .pw-app .pw-main .pw-page-heading h1 {
+    font-size: var(--pw-text-heading);
+  }
+
+  .pw-app .pw-timeline .pw-entry {
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: var(--pw-space-3);
+  }
+
+  .pw-app .pw-timeline .pw-time {
+    padding-right: var(--pw-space-2);
+  }
+
+  .pw-app .pw-bottom-nav > button {
+    gap: var(--pw-space-1);
+  }
+
+  .pw-app .pw-data-controls .pw-segment {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--pw-space-1);
+    width: 100%;
+  }
+
+  .pw-app .pw-data-controls .pw-segment > button {
+    white-space: nowrap;
+    padding-inline: var(--pw-space-2);
+  }
+
+  .pw-app .pw-bottom-nav > button > span:last-child {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  :is(.pw-app, .pw-dialog) :is(input:not([type=checkbox], [type=radio], [type=color], [type=range]), select, textarea) {
+    font-size: var(--pw-text-title);
+  }
+}
+
+@media (max-width: 379px) {
+  .pw-app .pw-dock-anchor {
+    height: 82px;
+  }
+
+  .pw-app .pw-bottom-nav > button > span:last-child {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    max-width: 2em;
+  }
+
+  .pw-app {
+    padding-bottom: calc(122px + env(safe-area-inset-bottom));
+  }
+
+  .pw-app .pw-fab {
+    bottom: calc(110px + env(safe-area-inset-bottom));
+  }
+}

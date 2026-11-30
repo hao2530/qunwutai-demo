@@ -1,0 +1,24 @@
+.ds-app:has(> .ds-wallpaper-backdrop) { isolation: isolate; }
+
+.ds-wallpaper-backdrop {
+  --ds-wallpaper-scrim: color-mix(in srgb, var(--ds-background) 70%, transparent);
+  --ds-wallpaper-background: linear-gradient(var(--ds-wallpaper-scrim), var(--ds-wallpaper-scrim)), var(--ds-wallpaper-image, none);
+
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--ds-background);
+  background-image: var(--ds-wallpaper-background);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.ds-wallpaper-backdrop[data-wallpaper-mode="coast"] {
+  --ds-wallpaper-image: radial-gradient(ellipse at 12% 20%, var(--ds-tertiary-container), transparent 60%), linear-gradient(140deg, var(--ds-primary-container), var(--ds-secondary-container));
+}
+
+.ds-wallpaper-backdrop[data-wallpaper-mode="sunset"] {
+  --ds-wallpaper-image: radial-gradient(ellipse at 80% 15%, var(--ds-error-container), transparent 55%), linear-gradient(145deg, var(--ds-secondary-container), var(--ds-tertiary-container));
+}
