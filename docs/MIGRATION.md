@@ -2,7 +2,7 @@
 
 ## 安全边界
 
-项目独立 Git 根为 `component-studio`，不操作父级 Desktop 仓库。源码分支 `codex/md3-design-system` 从已发布静态站点的 main 基线 `baf81525d5382b67e96fc9192700bd8a81fb13ee` 建立；源码与静态发布产物分支分离，最终推送与线上验证待完成。
+项目独立 Git 根为 `component-studio`，不操作父级 Desktop 仓库。源码分支 `codex/md3-design-system` 从已发布静态站点的 main 基线 `baf81525d5382b67e96fc9192700bd8a81fb13ee` 建立；源码与静态发布产物分支分离，恢复版已正常推送、发布并核对线上资源与材质。
 
 完整改动前源代码归档 `../component-studio-before-md3-20261130.tar.gz`；原始源码在 `legacy/src` 原样保留，新旧入口不在同一 React 根中叠加样式。旧版仍可用 `legacy.html?design=paper`，无需切换分支覆盖工作文件。
 
@@ -52,8 +52,9 @@
 
 ## 发布方式与状态
 
-截至 2026-12-01（Asia/Shanghai），远端仅有 `main`，与本地同为 `baf8152`；GitHub Pages 保持 legacy build type、`main` 根目录，不迁移配置、不新增 workflow、不 force push：
+GitHub Pages 保持 legacy build type、`main` 根目录，不迁移配置、不新增部署 workflow、不 force push：
 
 - `codex/md3-design-system` 保存并正常推送完整源码、配置、锁文件与文档，不直接供 Pages 发布，也不把源码合入静态 `main`。
 - `main` 沿用静态发布历史，只接收源码分支生产构建得到的完整 `dist/` 内容：根目录必须包含 `index.html`、`legacy.html` 与全部资源，不嵌套 `dist/`、不混入源码或 `node_modules`。
-- 最终源码 / 静态产物提交与推送、Pages 构建结果及线上首页 / 旧入口 / 资源验证仍待完成。发布后补记两分支对应提交、运行结果、实际 Pages 链接和验证时间。
+- 恢复版源码 `3ff36b5` 与静态产物 `9503a0d` 已提交、推送。Pages 部署 `46458744471` 成功，访问 <https://hao2530.github.io/qunwutai-demo/?v=9503a0d>。
+- 线上两个 HTML 与全部 8 个资源逐字节匹配本地构建；桌面与 390px 手机视口确认为 Material 实底卡片、导航 Liquid Glass。源码 CI `46458276698` 静态门禁与构建通过，完整浏览器矩阵 184 通过、2 项事项流程导航超时，未宣称全绿。

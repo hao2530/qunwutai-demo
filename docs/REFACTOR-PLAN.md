@@ -4,10 +4,10 @@
 
 ## 0. 保护与仓库边界
 - 原工作区继承了整个 Desktop 的未初始化历史。已在 component-studio 内建立独立 Git 根，不纳入任何桌面文件。
-- 截至 2026-12-01，远端仅有 `main`，与本地同为基线 `baf8152`；完整源码将推送至 `codex/md3-design-system`，`main` 保留为纯静态构建产物发布分支。
+- 从静态站点基线 `baf8152` 建立源码分支 `codex/md3-design-system`；恢复版源码 `3ff36b5` 已推送，`main` 保留为纯静态构建产物发布分支，恢复版产物为 `9503a0d`。
 - 完整原始源代码归档：上级目录 component-studio-before-md3-20261130.tar.gz；原始 src 移入 legacy/src。
 - 旧版通过独立 legacy.html 入口保留，Vite 多入口构建，避免旧全局 CSS 污染新版。
-- `main` 延续静态发布历史，不混入源码；源码与完整构建产物分开提交、正常推送，不 force push。最终提交、推送及线上验证待完成。
+- `main` 延续静态发布历史，不混入源码；源码与完整构建产物分开提交、正常推送，不 force push。恢复版已发布，线上资源与手机 / 桌面材质已核对，结果见第 9 节。
 
 ## 1. 调研和决策
 - 并行审计页面行为、数据/存储键、可访问性、CSS 覆盖层与组件库现状。
@@ -51,7 +51,7 @@
 - 规则带反例测试，避免“永远通过”的检查。
 - pre-commit 使用 Husky + lint-staged，根据暂存文件触发检查，再运行完整 `npm run check`；设计规则检查整个新版源码，不自动格式化业务文件。
 - CI（PR/push）：npm ci → 类型/样式/设计规则 → 规则测试 → 多入口 build → Playwright 的手机/桌面、亮暗和 axe 检查。
-- 不添加部署 job、不迁移 Pages 配置。源码推送至 `codex/md3-design-system`；完整 `dist/` 内容发布至 `main` 根目录，保留 `legacy.html`，Pages 沿用 legacy build type。最终推送与线上验证尚待完成。
+- 不添加部署 job、不迁移 Pages 配置。源码推送至 `codex/md3-design-system`；完整 `dist/` 内容发布至 `main` 根目录，保留 `legacy.html`，Pages 沿用 legacy build type。恢复版推送、Pages 部署及线上材质核对已完成；源码 CI 未全绿，结果见第 9 节。
 
 ## 5. 验收矩阵
 - 320、390、768、1280px；亮色/暗色/系统、标准/大圆角、运动减少、透明度减少/0/50/100。
@@ -144,11 +144,13 @@ npm run test:e2e -- --config /private/tmp/qunwutai-playwright-cached.config.ts -
 - 本地手机视口目视确认不透明 Material 卡片与导航 Liquid Glass，MD3 重构保留。
 - 定向 E2E **31 / 31 通过**：`mobile390` / `desktop1280` 暗色场景共 **21 / 21**，覆盖首页、键盘透明度、0 / 1 / 100 生命周期、forced-colors、减少透明度、减少动态与 legacy 入口；`mobile320` / `tablet768` 共 **10 / 10**，覆盖首页与 0 / 1 / 50 / 100 下卡片不透明验证。
 - **未重跑完整 186 项矩阵**，31 项定向结果不等于完整矩阵通过，也不沿用第 7–8 节的历史结果。浏览器继续使用仓库外临时配置与缓存 Chromium revision **1234**；保留该外部配置，不修改仓库默认配置或 CI 来掩盖版本差异。
-- 远端 CI、跨浏览器、真机与线上验收不在上述本地结果覆盖范围内；最终发布验证待完成。
+- 上述结果仅覆盖本地定向验收；远端 CI 与线上发布结果另记如下。Safari / Firefox 与真机仍未验收。
 
-### 已确定的发布方式与待完成事项 · 2026-12-01
+### 发布结果
 - 发布前远端仅有 `main`，与本地同为 `baf8152`；Pages 配置为 legacy build type、`main` 根目录。保持该配置，不迁移为 Actions 部署，不新增 workflow，不 force push。
 - **源码分支 `codex/md3-design-system`**：保存并推送完整源码、配置、锁文件与文档；不是 Pages 直接发布来源，也不将其源码合入静态 `main`。
 - **静态发布分支 `main`**：仅发布从源码分支生产构建得到的完整 `dist/` 内容，将 `dist/index.html`、`dist/legacy.html` 与全部资源放到分支根目录，不套一层 `dist/`、不只传单个 HTML、不带入源码或 `node_modules`。沿用现有静态分支历史正常提交、推送，保留独立旧版入口。
-- **待完成**：最终源码 / 静态产物提交与推送、Pages 构建结果核对、实际线上首页 / `legacy.html` / 资源与手机导航及卡片材质验证，随后补记源码提交、发布提交、实际 Pages 链接与验证时间。
-- 本地构建通过不等于已推送或已上线；最终发布结果在本节及 README、PRODUCT、MIGRATION、QUALITY-GATES 中同步更新。
+- **已发布**：恢复版源码提交 `3ff36b5c18573e7bdc736d278106a0ee44d47c10` 已推送至源码分支，静态提交 `9503a0de4c377049a6071b30ad78519408f9ec90` 已推送至 `main`。Pages 构建状态 `built`、无错误，部署运行 `46458744471` 为 `success`。
+- 访问 <https://hao2530.github.io/qunwutai-demo/?v=9503a0d>；查询参数用于避免浏览器沿用旧 HTML 缓存。线上 `index.html`、`legacy.html` 和全部 8 个资源与本地 `dist/` 逐字节一致。桌面与 390px 手机视口确认实底 Material 卡片、玻璃导航和连续同色同字号 `11/27`。
+- **源码 CI 未全绿**：运行 `46458276698` 的依赖安装、静态门禁、构建、产物检查与匹配浏览器安装均通过；完整 186 项浏览器矩阵为 **184 通过、2 失败**。失败均为手动事项流转用例，在 `tablet-768` / `desktop-1280` 等待「更多」导航按钮超时（`tests/design.spec.ts:376`），不能将定向测试或成功部署替代为完整 CI 通过。该流程问题未在此次材质恢复中额外修改。
+- Pages 部署成功与源码 CI 失败分别记录；README、PRODUCT、MIGRATION、QUALITY-GATES 已同步实际结果，不把本地构建通过等同于上线或完整质量验收。

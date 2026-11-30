@@ -8,7 +8,7 @@
 - 保留通知原文和用户业务内容，不重新添加介绍性文案。错误、空状态及示例标识不算介绍性文案。
 - 人工录入不是 AI 提取；示例天气不是真实天气；浏览器提醒预览不等于系统通知服务。
 - NapCat 只在用户操作时连接，令牌只在内存中使用。
-- 源码分支为 `codex/md3-design-system`；`main` 仅用于发布完整生产构建产物（含 `legacy.html`），GitHub Pages 沿用 legacy build type、`main` 根目录。不迁移配置、不新增 workflow、不 force push；最终推送与线上验证待完成。原样版本位于 `legacy.html`，样式运行于独立文档。
+- 源码分支为 `codex/md3-design-system`；`main` 仅用于发布完整生产构建产物（含 `legacy.html`），GitHub Pages 沿用 legacy build type、`main` 根目录。不迁移配置、不新增部署 workflow、不 force push。恢复版源码 `3ff36b5` 与静态产物 `9503a0d` 已推送，Pages 部署成功，线上资源及手机 / 桌面材质已核对；完整源码 CI 仍有两项事项流程导航超时，详见重构计划第 9 节。原样版本位于 `legacy.html`，样式运行于独立文档。
 
 ## 设计方向
 操作型产品：保留 MD3-inspired 重构，以 Material 语义色、类型层级、圆角族和可访问交互为主体，不宣称完整 MD3 Expressive。2026-11-30 恢复卡片玻璃扩展前的材质边界：Liquid Glass 仅用于底部导航，所有内容卡片、折叠面板和控件保持不透明 Material 表面；共享玻璃开关与透明度仅控制导航，不改变卡片材质。

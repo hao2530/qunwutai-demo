@@ -1,6 +1,6 @@
 # 群务台 · Material 设计系统重构
 
-React + TypeScript 本地交互原型，七个工作区共用同一套组件、主题、图标与形状。源码分支为 `codex/md3-design-system`；恢复卡片玻璃扩展前的材质边界，保留 MD3 重构与导航 Liquid Glass。最终推送与 GitHub Pages 线上验证尚待完成。
+React + TypeScript 本地交互原型，七个工作区共用同一套组件、主题、图标与形状。源码分支为 `codex/md3-design-system`；恢复卡片玻璃扩展前的材质边界，保留 MD3 重构与导航 Liquid Glass。恢复版已发布至 GitHub Pages，并完成线上资源与手机 / 桌面材质核对。
 
 ## 运行与预览
 
@@ -19,13 +19,16 @@ npm run dev
 
 ### GitHub Pages 发布状态
 
-截至 2026-12-01（Asia/Shanghai），远端仅有 `main`，与本地同为 `baf8152`；Pages 使用 legacy build type、`main` 根目录。发布方式保持现有配置，不新增 workflow、不迁移 Pages 配置、不 force push：
+Pages 保持 legacy build type、`main` 根目录；不新增部署 workflow、不迁移 Pages 配置、不 force push。源码与静态产物分支分离：
 
 1. 在 `codex/md3-design-system` 保存并正常推送完整源码、配置、锁文件与文档；该分支不直接供 Pages 发布，不将源码合入静态 `main`。
 2. 从源码分支执行生产构建，将完整 `dist/` **内容**发布至 `main` 根目录：包含 `index.html`、`legacy.html` 与全部资源，不额外嵌套 `dist/`，不带入源码或 `node_modules`，不只传单个 HTML。沿用 `main` 静态发布历史正常提交、推送。
-3. 确认 Pages 构建完成，核对线上首页、`legacy.html`、全部资源及手机端卡片 / 导航材质，再补记源码提交、静态发布提交、实际 GitHub Pages 链接与验证时间。
+3. 发布后确认 Pages 构建完成，核对线上首页、`legacy.html`、全部资源及手机端卡片 / 导航材质。
 
-恢复版静态检查、199 项测试、生产构建与构建产物门禁通过，本地手机目视为 Material 实底卡片与导航玻璃；31 项定向 E2E 通过，未重跑完整 186 项矩阵。**最终推送、Pages 构建结果与线上验证仍待完成**，发布链接将在验证后补记。
+- 线上页面：<https://hao2530.github.io/qunwutai-demo/?v=9503a0d>。
+- 恢复版源码提交 `3ff36b5` 已推送至 `codex/md3-design-system`；完整静态产物提交 `9503a0d` 已推送至 `main`。
+- Pages 部署运行 `46458744471` 成功；线上两个 HTML 入口与全部 8 个资源逐字节匹配本地构建。桌面与 390px 手机视口确认卡片实底、导航玻璃，日期仍为连续 `11/27`。
+- 本地静态检查、199 项测试、构建与产物门禁通过，定向 E2E 31 / 31 通过。源码 CI `46458276698` 的静态门禁与构建通过，但完整浏览器矩阵为 **184 通过、2 失败**：平板 / 桌面的手动事项流转用例等待「更多」导航按钮超时，不能表述为 CI 全绿。Pages 部署成功与源码质量 CI 结果分别记录。
 
 ## 设计与工程入口
 

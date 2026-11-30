@@ -88,6 +88,6 @@ npx --no-install tsc --ignoreConfig --noEmit --target es2022 --lib es2022,dom,do
 
 单元 fixtures 通过、Playwright `--list` 成功或类型检查通过，**不等于浏览器验收通过**。实际执行记录见 `docs/REFACTOR-PLAN.md`。自动化覆盖合成图片文件导入、下载落盘和日期输入；人工文件选择器、用户真实照片、系统日期面板、真机与 Safari / Firefox 仍须独立验收，不能将浏览器自动化矩阵表述为这些场景已通过。此门禁不自动执行部署。
 
-恢复版 `npm run check` 已通过 TypeScript、Stylelint、设计门禁及 **199 项测试**；`npm run build` 与 `node scripts/check-design.mjs --built` 通过，本地手机目视为 Material 实底卡片与导航玻璃。定向 E2E **31 / 31 通过**：390px / 1280px 暗色场景 21 项，320px / 768px 首页与卡片实底场景 10 项；**未重跑完整 186 项矩阵**。使用仓库外配置与缓存 Chromium revision 1234，线上验证待完成。此前未完成的 **156 项浏览器验收**及第 8 节卡片玻璃阶段结果均只作历史记录，不作为恢复版通过依据；具体结果见重构计划第 9 节。
+恢复版 `npm run check` 已通过 TypeScript、Stylelint、设计门禁及 **199 项测试**；`npm run build` 与 `node scripts/check-design.mjs --built` 通过，本地手机目视为 Material 实底卡片与导航玻璃。定向 E2E **31 / 31 通过**：390px / 1280px 暗色场景 21 项，320px / 768px 首页与卡片实底场景 10 项；**本地未重跑完整 186 项矩阵**。本地使用仓库外配置与缓存 Chromium revision 1234。源码 CI `46458276698` 安装匹配版本 Chromium 后执行完整矩阵，结果为 **184 通过、2 失败**：平板 / 桌面手动事项流转用例等待「更多」导航按钮超时；静态门禁与构建均通过。此前未完成的 **156 项浏览器验收**及第 8 节卡片玻璃阶段结果均只作历史记录，不作为恢复版通过依据；具体结果见重构计划第 9 节。
 
-本地若无法下载 Playwright 对应 revision，只能通过仓库外临时配置使用已缓存浏览器，并在执行记录中明确版本差异；不得修改仓库默认配置或 CI 安装步骤来掩盖差异。CI 仍安装与锁定 Playwright 匹配的 Chromium。门禁接入不等于远端 CI 已运行；最终推送、CI 与线上结果待发布后补记。
+本地若无法下载 Playwright 对应 revision，只能通过仓库外临时配置使用已缓存浏览器，并在执行记录中明确版本差异；不得修改仓库默认配置或 CI 安装步骤来掩盖差异。CI 仍安装与锁定 Playwright 匹配的 Chromium。Pages 部署 `46458744471` 已成功，静态提交 `9503a0d` 的线上 HTML / 资源逐字节匹配构建，手机 / 桌面材质已核对；发布成功不等于源码 CI 全绿，也不等于真机或 Safari / Firefox 已验收。
