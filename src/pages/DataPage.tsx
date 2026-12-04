@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Alert, Button, Chip, Dialog, EmptyState, Icon, Section, SelectField, Surface, Typography } from '../design-system'
+import { Alert, Button, Chip, Dialog, EmptyState, Icon, PageHeader, Section, SelectField, Surface, Typography, useDesign } from '../design-system'
 import { useTasks } from '../domain/store'
 
 type ExportFormat = 'json' | 'txt' | 'csv'
@@ -11,6 +11,7 @@ function csvCell(value: unknown) {
 
 export default function DataPage() {
   const store = useTasks()
+  const { glassRegions } = useDesign()
   const [format, setFormat] = useState<ExportFormat>('json')
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
@@ -70,16 +71,14 @@ export default function DataPage() {
   }
 
   return <div className="ds-page-stack">
-    <Typography component="h1" variant="h5">数据与存储</Typography>
+    <PageHeader title="数据与存储" />
     {error && <Alert severity="error">{error}</Alert>}
     {message && <Alert severity="success">{message}</Alert>}
-    <div className="ds-stat-grid">{statistics.map(stat => <Surface key={stat.label} className="ds-stat"><Typography className="ds-muted">{stat.label}</Typography><Typography component="p" variant="h4">{stat.value}</Typography></Surface>)}</div>
-    <Alert severity="info">事项与归档状态刷新后重置，请及时导出。</Alert>
+    <div className="ds-stat-grid">{statistics.map(stat => <Surface key={stat.label} className="ds-stat" glass={glassRegions.cards}><Typography className="ds-muted">{stat.label}</Typography><Typography component="p" variant="h4">{stat.value}</Typography></Surface>)}</div>
     <Section title="导出副本" icon="download" defaultExpanded>
       <div className="ds-page-stack">
         <SelectField label="导出格式" value={format} onChange={value => { if (value === 'json' || value === 'txt' || value === 'csv') setFormat(value) }} options={[{ value: 'json', label: 'JSON · 完整事项及完成、归档状态' }, { value: 'txt', label: 'TXT · 可阅读的事项副本' }, { value: 'csv', label: 'CSV · 任务表格' }]} />
         <div className="ds-actions"><Button variant="contained" startIcon={<Icon name="download" />} onClick={exportData}>导出 {format.toUpperCase()}</Button></div>
-        <Typography className="ds-muted">含全部事项与原文 · 不含 Token · 暂不支持导入恢复</Typography>
       </div>
     </Section>
     <Section title="归档已完成事项" icon="archive" defaultExpanded>

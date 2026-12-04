@@ -5,6 +5,17 @@ import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
   base: './',
+  server: {
+    proxy: {
+      '/api': {
+        target: 'http://127.0.0.1:8766',
+        changeOrigin: false,
+      },
+    },
+  },
+  preview: {
+    proxy: {},
+  },
   build: {
     rollupOptions: {
       input: {

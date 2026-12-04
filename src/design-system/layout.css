@@ -1,0 +1,77 @@
+.ds-app { --ds-navigation-radius: var(--ds-shape-full); }
+
+.ds-app .ds-main {
+  container: workspace / inline-size;
+  min-width: 0;
+}
+
+.ds-app[data-navigation="left"] {
+  --ds-navigation-width: calc(var(--ds-space-16) * 3);
+  --ds-navigation-offset: var(--ds-space-4);
+  --ds-navigation-top: max(var(--ds-space-4), env(safe-area-inset-top));
+  --ds-navigation-right: auto;
+  --ds-navigation-left: max(var(--ds-navigation-offset), env(safe-area-inset-left));
+  --ds-navigation-radius: var(--ds-shape-large);
+
+  padding-left: calc(var(--ds-navigation-width) + var(--ds-navigation-left));
+}
+
+.ds-app[data-navigation="left"] .ds-navigation-content {
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: var(--ds-space-2);
+  height: 100%;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding-block: var(--ds-space-1);
+}
+
+.ds-app[data-navigation="left"] .ds-nav-item.MuiButton-root {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: row;
+  justify-content: flex-start;
+  min-width: 0;
+  min-height: var(--ds-target);
+  gap: var(--ds-space-2);
+}
+
+.ds-app[data-navigation="left"] .ds-nav-icon { flex-shrink: 0; width: var(--ds-space-12); }
+.ds-app[data-navigation="left"] .ds-mobile-nav.MuiButton-root { display: none; }
+.ds-app[data-navigation="left"] .ds-add-task.MuiIconButton-root { right: var(--ds-space-6); bottom: calc(var(--ds-space-6) + env(safe-area-inset-bottom)); }
+
+@media (width <= 1000px) {
+  .ds-app[data-navigation="left"] {
+    --ds-navigation-width: var(--ds-space-16);
+    --ds-navigation-offset: var(--ds-space-2);
+    --ds-navigation-padding: var(--ds-space-1);
+  }
+
+  .ds-app[data-navigation="left"] .ds-nav-item.MuiButton-root { flex-direction: column; justify-content: center; padding-inline: 0; gap: 0; }
+  .ds-app[data-navigation="left"] .ds-nav-item > span:last-child { font-size: var(--ds-type-label); white-space: normal; }
+}
+
+@media (width <= 700px) {
+  .ds-app[data-navigation="left"] .ds-main { padding-inline: var(--ds-space-2); }
+}
+
+@container workspace (width <= 700px) {
+  .ds-page-transition :is(.ds-calendar-inline, .ds-grid-two, .ds-field-grid, .ds-task-filters, .ds-task-list) { grid-template-columns: minmax(0, 1fr); }
+  .ds-page-transition .ds-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ds-page-transition .ds-schedule-controls { flex-wrap: wrap; }
+  .ds-page-transition .ds-schedule-controls > .MuiFormControl-root { flex-basis: 100%; }
+  .ds-page-transition .ds-schedule-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ds-space-3); }
+  .ds-page-transition .ds-timeline-entry.MuiButton-root { flex-wrap: wrap; gap: var(--ds-space-2); }
+}
+
+@container workspace (width < 300px) {
+  .ds-page-transition .ds-surface { padding: var(--ds-space-3); }
+  .ds-page-transition .MuiAccordionSummary-root { padding-inline: var(--ds-space-3); }
+  .ds-page-transition .MuiAccordionDetails-root { padding-inline: var(--ds-space-3); }
+  .ds-page-transition .MuiToggleButton-root { padding-inline: var(--ds-space-2); }
+  .ds-page-transition .ds-calendar-grid { gap: 0; }
+  .ds-page-transition .ds-calendar-day.MuiButton-root { padding-inline: 0; }
+  .ds-page-transition .ds-schedule-meta { grid-template-columns: minmax(0, 1fr); }
+  .ds-page-transition .ds-row { flex-wrap: wrap; }
+}

@@ -154,3 +154,20 @@ npm run test:e2e -- --config /private/tmp/qunwutai-playwright-cached.config.ts -
 - 访问 <https://hao2530.github.io/qunwutai-demo/?v=9503a0d>；查询参数用于避免浏览器沿用旧 HTML 缓存。线上 `index.html`、`legacy.html` 和全部 8 个资源与本地 `dist/` 逐字节一致。桌面与 390px 手机视口确认实底 Material 卡片、玻璃导航和连续同色同字号 `11/27`。
 - **源码 CI 未全绿**：运行 `46458276698` 的依赖安装、静态门禁、构建、产物检查与匹配浏览器安装均通过；完整 186 项浏览器矩阵为 **184 通过、2 失败**。失败均为手动事项流转用例，在 `tablet-768` / `desktop-1280` 等待「更多」导航按钮超时（`tests/design.spec.ts:376`），不能将定向测试或成功部署替代为完整 CI 通过。该流程问题未在此次材质恢复中额外修改。
 - Pages 部署成功与源码 CI 失败分别记录；README、PRODUCT、MIGRATION、QUALITY-GATES 已同步实际结果，不把本地构建通过等同于上线或完整质量验收。
+
+## 10. 按区域可选玻璃 · 2026-12-02
+
+### 变更契约
+- 按用户要求加入自定义作用区域：**导航栏 / 卡片 / 日历 / 课表**。不改变现有 Material 交互、字体、图标、主题与圆角，也不改变默认外观；默认仍只有导航启用玻璃。
+- 显示页把原「导航栏」折叠卡拆为「导航栏」（仅位置）和「Liquid Glass」（总开关、透明度、四个区域开关）。总开关保留原名 `Liquid Glass`，以兼容既有 E2E 定位。
+- `DesignSettings.glassRegions` 保存四个布尔值，旧偏好由 `normalizeGlassRegions` 补齐；`resolveGlassRegions` 把总开关、透明度与系统减少透明度合并为各区域最终状态。总开关关闭时所有区域回到实底。
+- `Surface` 新增 `glass?: boolean`；开启时复用 `GlassMaterial`（与导航同一个 `liquid-glass-react` 封装），`glass.css` 负责 `.ds-surface.ds-glassable.is-glass` 的半透明底色、模糊与回退。彩色卡片沿用各自 Material 容器色作为玻璃底色，保留文字语义色。
+- 用户反馈浅色背景上看不出玻璃：Surface 改用更强光学参数（64 / 0.14 / 130 / 2），底色 alpha 降至导航的 70%，并加入 `--ds-outline-variant` 描边与 `--ds-shadow` 投影；导航参数与外观不变。增强版只同步到本地 `demo/frontend` 工作区，**未提交、未推送**。
+- 设计门禁扩展为只允许 `glass.css` 中导航本体、明确启用的 Surface 本体与其有限 optics 后代；`.ds-glass-card`、裸 `.glass` 与兄弟选择器逃逸仍被拒绝。
+
+### 本地验证
+- `npm run check` 通过：TypeScript、Stylelint、设计门禁及 **216 项测试**（新增区域归一化、总开关合并与门禁白名单反例）。
+- `npm run build` 通过；产物接入 `demo/frontend` 后 `python3 -m unittest discover -s tests` **17 / 17** 通过。
+- Chrome 无头实测：四个区域全开时今天页 6 个、课表页 1 个 `.ds-glassable.is-glass` 容器；总开关关闭后归零，重新打开恢复；计算样式确认 `backdrop-filter: blur(24px) saturate(1.25)` 与光学层存在，重复 SVG 滤镜 id 已由 `GlassMaterial` 移除；控制台零错误。
+- 后端分支 `feat/groupwork-console-frontend` 提交 `0074fa4` 已推送；公开静态预览 `hao2530/campus-planner-preview` 提交 `0125d86` 已推送并确认线上引用新资源。
+- Safari / Firefox、真机性能与完整跨视口 E2E 矩阵本轮未重跑，不宣称全面验收。

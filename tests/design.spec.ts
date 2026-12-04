@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Locator, type Page } from '@playwright/test'
+import { addTask } from './helpers'
 
 const runtimeErrors = new WeakMap<Page, string[]>()
 const navigationLabels = ['今天', '课表', '事项', '消息接入', '提醒', '显示', '数据'] as const
@@ -14,6 +15,7 @@ function action(container: Locator, label: string) {
 async function navigate(page: Page, label: NavigationLabel) {
   const navigation = page.locator('.ds-glass-nav')
   await expect(navigation).toBeVisible()
+  await expect(page.locator('.MuiModal-root')).toHaveCount(0)
   const direct = action(navigation, label)
   if (await direct.isVisible()) {
     await direct.click()
@@ -52,6 +54,8 @@ async function expectNoOverflow(page: Page) {
 }
 
 async function expectAccessible(page: Page) {
+  await page.locator('.ds-page-transition').evaluate(async element => { await Promise.allSettled(element.getAnimations().map(animation => animation.finished)) })
+  await page.evaluate(async () => { await Promise.allSettled(document.getAnimations().filter(animation => animation.effect?.getComputedTiming().iterations !== Infinity).map(animation => animation.finished)) })
   const duplicateIds = await page.locator('[id]').evaluateAll(elements => {
     const ids = elements.map(element => element.id).filter(Boolean)
     return [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))]
@@ -99,15 +103,22 @@ async function expectNoBackdrop(surfaces: Locator) {
   })), { message: '实底表面及其子树、伪元素均不得保留 backdrop 或 blur' }).toBe(true)
 }
 
-async function expectStaticGlass(surfaces: Locator) {
+async function expectNavigationGlass(surfaces: Locator) {
+  await expect(surfaces).toHaveClass(/\bis-glass\b/)
   await expect.poll(() => surfaces.evaluateAll(elements => elements.length > 0 && elements.every(element => {
-    const style = getComputedStyle(element)
-    return [style.getPropertyValue('backdrop-filter'), style.getPropertyValue('-webkit-backdrop-filter')]
-      .some(value => /blur\(/.test(value))
-  })), { message: '玻璃表面自身必须保留静态 CSS 磨砂' }).toBe(true)
+    const backdrop = (layer: Element, pseudo?: string) => getComputedStyle(layer, pseudo).getPropertyValue('backdrop-filter')
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const layer = element.querySelector('.ds-glass-layer[data-static]')
+      return layer !== null && /blur\(/.test(backdrop(layer, '::before'))
+    }
+    const layer = element.querySelector('.ds-glass-optics .liqui-glass__backdrop')
+    const optics = element.querySelector('.ds-glass-optics .liqui-glass__refract')
+    return layer !== null && /blur\(/.test(backdrop(layer)) && optics !== null && /url\(/.test(backdrop(optics))
+  })), { message: '导航须渲染动态磨砂与折射层，减少动态时须保留静态磨砂' }).toBe(true)
 }
 
 async function expectMaterialSurface(surfaces: Locator) {
+  if (await surfaces.count() === 0) return
   await expect(surfaces.first()).toBeVisible()
   await expect(surfaces.locator('.ds-glass-card, .ds-glass-layer, .ds-glass-optics, .glass, .is-glass')).toHaveCount(0)
   await expect.poll(() => surfaces.evaluateAll(elements => elements.every(element => {
@@ -148,18 +159,15 @@ test('首页默认今天，仅导航使用玻璃，日程保持不透明 Materia
   await expect(page.locator('.ds-app')).toBeVisible()
   await expect(page.locator('[data-ui-version="md3"]')).toBeVisible()
   await expect(page.getByTestId('date-display')).toContainText(/11\s*\/\s*27/)
-  await expect(page.getByRole('main').getByText(/实验三|Demo|图书到期/).first()).toBeVisible()
+  await expect(page.getByRole('main').getByText(/今天的明确安排已处理完|这一天没有安排/).first()).toBeVisible()
   await expect(page.locator('.ds-app .MuiButtonBase-root').first()).toBeVisible()
   for (const selector of ['.ds-weather-card', '.ds-date-card', '.ds-priority', '.ds-calendar-panel']) {
     await expect(page.locator(selector)).toBeVisible()
     await expectMaterialSurface(page.locator(selector))
   }
-  const timeline = page.locator('.ds-timeline-item')
-  await expect(timeline.first()).toBeVisible()
-  await expect.poll(() => timeline.evaluateAll(elements => elements.every(element => element.tagName === 'LI'
-    && element.classList.contains('ds-surface')))).toBe(true)
+  await expect(page.getByRole('main').getByText('这一天没有安排')).toBeVisible()
   await expectMaterialCards(page)
-  await expectStaticGlass(page.locator('.ds-glass-nav'))
+  await expectNavigationGlass(page.locator('.ds-glass-nav'))
   await expectNoOverflow(page)
   await expectAccessible(page)
 })
@@ -168,7 +176,7 @@ test('导航数量正确，手机底栏点击目标至少 48px', async ({ page }
   await page.goto('/')
   const navigation = page.locator('.ds-glass-nav')
   const mobile = (page.viewportSize()?.width ?? 1280) <= 390
-  const labels = mobile ? ['今天', '课表', '事项', '提醒', '更多'] : [...navigationLabels]
+  const labels = mobile ? ['今天', '课表', '事项', '提醒', '更多'] : ['今天', '新建', '课表', '事项', '消息接入', '提醒', '显示', '数据']
   const visibleActions = navigation.getByRole('button').or(navigation.getByRole('link'))
   await expect(visibleActions).toHaveCount(labels.length)
   for (const label of labels) {
@@ -181,10 +189,8 @@ test('导航数量正确，手机底栏点击目标至少 48px', async ({ page }
     }
   }
   const tasksNavigation = action(navigation, '事项')
-  await expect(tasksNavigation).toHaveAccessibleDescription('8 件待处理事项')
-  const pendingBadge = tasksNavigation.locator('.MuiBadge-badge')
-  await expect(pendingBadge).toBeVisible()
-  await expect(pendingBadge).toHaveText('8')
+  await expect(tasksNavigation).toHaveAccessibleDescription('0 件待处理事项')
+  await expect(tasksNavigation.locator('.MuiBadge-badge')).toHaveCount(0)
   if (mobile) {
     await action(navigation, '更多').click()
     const dialog = page.getByRole('dialog')
@@ -210,17 +216,18 @@ test('切换日期后再次点击今天重置，日历弹窗可访问', async ({
   await expect.poll(() => dialog.evaluate((element) => element.getAnimations({ subtree: true }).filter(animation => animation.playState === 'running').length)).toBe(0)
   await expectMaterialSurface(dialog)
   await expectAccessible(page)
-  await dialog.getByLabel('选择日期', { exact: true }).fill('2026-12-01')
+  await expect(dialog.locator('input[type="date"]')).toHaveCount(0)
+  await dialog.getByRole('button', { name: '下个月', exact: true }).click()
+  await dialog.locator('button[aria-description^="2026-12-01，"]').click()
   await expect(dialog).toBeHidden()
   await expect(page.getByTestId('date-display')).toHaveText('12/1')
   await expect(trigger).toBeFocused()
 })
 
-test('周课表仅在容器内部横滚，课程详情可访问', async ({ page }) => {
+test('周课表仅在容器内部横滚，空课表保持可访问', async ({ page }) => {
   await page.goto('/?page=courses')
   await expectMaterialCards(page)
-  await expectMaterialSurface(page.locator('.ds-course-card'))
-  await page.getByRole('button', { name: '周视图', exact: true }).click()
+  await expect(page.getByRole('button', { name: '周视图', exact: true })).toHaveAttribute('aria-pressed', 'true')
   const table = page.getByRole('region', { name: '周课表，可左右滚动' })
   await expect(table).toBeVisible()
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1)
@@ -229,11 +236,9 @@ test('周课表仅在容器内部横滚，课程详情可访问', async ({ page 
   expect(bounds!.x).toBeGreaterThanOrEqual(0)
   expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(page.viewportSize()!.width + 1)
   await expectNoOverflow(page)
-  await expectMaterialSurface(table.locator('.ds-course-card'))
-  await table.getByRole('button', { name: '数据结构 14:00–15:35 教四 · A203', exact: true }).click()
-  const dialog = page.getByRole('dialog', { name: '数据结构', exact: true })
-  await expect(dialog).toBeVisible()
-  await expectMaterialSurface(dialog)
+  await expect(table.locator('.ds-course-card')).toHaveCount(0)
+  await expect(table.locator('.ds-course-cell')).toHaveCount(13 * 7)
+  expect(await table.locator('.ds-course-cell').first().evaluate(element => element.getBoundingClientRect().height)).toBeGreaterThanOrEqual(40)
   await expectAccessible(page)
 })
 
@@ -272,17 +277,16 @@ test('JSON导出包含原始事项和状态而非云端备份', async ({ page })
   const downloadedPath = await download.path()
   expect(downloadedPath).not.toBeNull()
   const exported = JSON.parse(await readFile(downloadedPath!, 'utf8'))
-  expect(exported.tasks).toHaveLength(8)
-  expect(exported.tasks[0].original).toBeTruthy()
+  expect(exported.tasks).toHaveLength(0)
   expect(exported.done).toEqual([])
   expect(exported.archived).toEqual([])
 })
 
 const contentExpectations: Record<NavigationLabel, RegExp> = {
-  今天: /实验三|Demo|图书到期/,
-  课表: /数据结构|高等数学|大学英语/,
-  事项: /实验三报告/,
-  消息接入: /课程群|微信|导入|连接/,
+  今天: /今天的明确安排已处理完|这一天没有安排/,
+  课表: /当天没有课程|课表视图|第 13 周/,
+  事项: /当前没有事项|没有匹配的事项|还没有已完成/,
+  消息接入: /QQ|通知|群聊|QCE|监听/,
   提醒: /本机规则|事项提醒|每日摘要/,
   显示: /主题|透明度/,
   数据: /导出|导入|备份|本地/,
@@ -297,14 +301,13 @@ for (const label of navigationLabels) {
     await expect(main).toContainText(contentExpectations[label])
     await expectMaterialCards(page)
     if (label === '课表') await expect(main.locator('.ds-course-surface')).toBeVisible()
-    if (label === '事项') await expect(main.locator('.ds-task-card').first()).toBeVisible()
     if (label === '数据') await expect(main.locator('.ds-stat').first()).toBeVisible()
     if (label === '显示') await expect(main.locator('.MuiAccordion-root').first()).toBeVisible()
     if (label === '提醒') {
       await expect(main.getByLabel('开启事项提醒', { exact: true })).toBeChecked()
       await expect(main.getByLabel('提前 30 分钟', { exact: true })).toBeChecked()
-      await expect(main.getByLabel('开启每日摘要规则', { exact: true })).toBeChecked()
-      await expect(main.getByLabel('摘要时间（本机时区）', { exact: true })).toHaveValue('08:00')
+      await expect(main.getByRole('combobox', { name: /摘要方案/ })).toHaveText('完整概览')
+      await expect(main.getByLabel('摘要时间（本机时区）', { exact: true })).toHaveCount(0)
       await expect(main.getByLabel('开启免打扰', { exact: true })).toBeChecked()
       await expect(main.getByLabel('免打扰开始时间', { exact: true })).toHaveValue('23:00')
       await expect(main.getByLabel('免打扰结束时间', { exact: true })).toHaveValue('07:00')
@@ -317,22 +320,24 @@ for (const label of navigationLabels) {
 test('事项状态可切换并具有可读选中状态', async ({ page }) => {
   await page.goto('/')
   await navigate(page, '事项')
+  await addTask(page, '测试状态事项', '2026-11-27', '12:00')
   const group = page.getByRole('group', { name: '事项状态', exact: true })
   await expect(group).toBeVisible()
   const completed = group.getByRole('button', { name: /已完成/ }).or(group.getByRole('radio', { name: /已完成/ })).or(group.getByRole('tab', { name: /已完成/ }))
   await completed.click()
   await expect.poll(() => completed.evaluate((element) => element.getAttribute('aria-pressed') ?? element.getAttribute('aria-selected') ?? element.getAttribute('aria-checked'))).toBe('true')
-  await expect(page.getByRole('main').getByText(/实验三报告/)).toBeHidden()
+  await expect(page.getByRole('main').getByText(/测试状态事项/)).toBeHidden()
   const pending = group.getByRole('button', { name: /待办|待处理|未完成|进行中/ }).or(group.getByRole('radio', { name: /待办|待处理|未完成|进行中/ })).or(group.getByRole('tab', { name: /待办|待处理|未完成|进行中/ }))
   await pending.click()
-  await expect(page.getByRole('main').getByText(/实验三报告/).first()).toBeVisible()
+  await expect(page.getByRole('main').getByText(/测试状态事项/).first()).toBeVisible()
 })
 
 for (const operation of ['归档', '标记完成'] as const) {
   test(`事项详情${operation}后移除原触发按钮并将焦点交回主区`, async ({ page }) => {
     await page.goto('/?page=tasks')
+    await addTask(page, '测试详情事项', '2026-11-27', '13:00')
     const main = page.getByRole('main')
-    const title = '实验三报告提交时间调整'
+    const title = '测试详情事项'
     const trigger = main.getByRole('button', { name: title, exact: true })
     await expect(trigger).toBeVisible()
     await trigger.focus()
@@ -351,13 +356,14 @@ test('手动事项可添加、完成、归档、恢复，并保留完成状态',
   await page.goto('/?page=tasks')
   const main = page.getByRole('main')
   const title = '验收专用手动事项'
-  await main.getByRole('button', { name: '添加事项', exact: true }).click()
+  await page.getByRole('button', { name: '添加事项', exact: true }).click()
   const dialog = page.getByRole('dialog', { name: '手动添加事项' })
   await expect(dialog).toBeVisible()
   await dialog.getByRole('textbox', { name: '事项名称' }).fill(title)
   await dialog.getByRole('textbox', { name: '消息原文' }).fill('用于验收状态流转，不引用 legacy 数据。')
-  await dialog.getByLabel('日期', { exact: true }).fill('2026-11-27')
-  await dialog.getByLabel('时间', { exact: true }).fill('18:00')
+  await dialog.getByRole('button', { name: '截止', exact: true }).click()
+  await dialog.getByLabel(/^日期/).fill('2026-11-27')
+  await dialog.getByLabel(/^截止时间/).fill('18:00')
   await dialog.getByRole('button', { name: '添加事项', exact: true }).click()
   await expect(dialog).toBeHidden()
   const task = main.getByRole('button', { name: title, exact: true })
@@ -389,7 +395,7 @@ test('手动事项可添加、完成、归档、恢复，并保留完成状态',
 
 test('添加 Dialog 键盘焦点受控，Escape 返回触发按钮', async ({ page }) => {
   await page.goto('/?page=tasks')
-  const trigger = page.getByRole('main').getByRole('button', { name: '添加事项', exact: true })
+  const trigger = page.getByRole('button', { name: '添加事项', exact: true })
   await trigger.click()
   const dialog = page.getByRole('dialog', { name: '手动添加事项' })
   await expect(dialog.getByRole('textbox', { name: '事项名称' })).toBeFocused()
@@ -439,10 +445,10 @@ for (const transparency of [0, 1, 50, 100]) {
       localStorage.setItem('qw-md3-design', JSON.stringify({ transparency: value }))
     }, transparency)
     await page.goto('/')
-    await expect(page.locator('.ds-timeline-item').first()).toBeVisible()
+    await expect(page.getByRole('main').getByText('这一天没有安排')).toBeVisible()
     await expectMaterialCards(page)
     if (transparency === 0) await expectSolidNavigation(page)
-    else await expectStaticGlass(page.locator('.ds-glass-nav'))
+    else await expectNavigationGlass(page.locator('.ds-glass-nav'))
     await navigate(page, '显示')
     await expandTheme(page)
     await expect.poll(() => sliderValue(page.getByRole('slider', { name: /透明度/ }))).toBe(transparency)
@@ -480,14 +486,14 @@ test('透明度 0/1/100 仅切换导航玻璃，卡片始终不透明且原值�
   await expectMaterialCards(page)
   await expect.poll(cardBackgrounds).toEqual(originalBackgrounds)
   await expect(page.locator('.ds-glass-nav')).toHaveClass(/\bis-glass\b/)
-  await expectStaticGlass(page.locator('.ds-glass-nav'))
+  await expectNavigationGlass(page.locator('.ds-glass-nav'))
   await slider.focus()
   await page.keyboard.press('End')
   await expect.poll(() => sliderValue(slider)).toBe(100)
   await expect.poll(savedTransparency).toBe(100)
   await expectMaterialCards(page)
   await expect.poll(cardBackgrounds).toEqual(originalBackgrounds)
-  await expectStaticGlass(page.locator('.ds-glass-nav'))
+  await expectNavigationGlass(page.locator('.ds-glass-nav'))
   const distance = 100 - original
   for (let steps = 0; steps < Math.floor(distance / 10); steps += 1) await page.keyboard.press('PageDown')
   for (let steps = 0; steps < distance % 10; steps += 1) await page.keyboard.press('ArrowLeft')
@@ -550,13 +556,13 @@ test('reduced-motion 下无光学层或长动画，仅导航保留静态磨砂�
   await page.goto('/')
   await expect(page.locator('.ds-app')).toBeVisible()
   await expectMaterialCards(page)
-  await expect(page.locator('.ds-glass-layer, .ds-glass-optics, .glass')).toHaveCount(0)
-  await expectStaticGlass(page.locator('.ds-glass-nav'))
+  await expect(page.locator('.ds-glass-optics, .glass')).toHaveCount(0)
+  await expectNavigationGlass(page.locator('.ds-glass-nav'))
   await navigate(page, '显示')
   await expandTheme(page)
   await expectMaterialCards(page)
-  await expect(page.locator('.ds-glass-layer, .ds-glass-optics, .glass')).toHaveCount(0)
-  await expectStaticGlass(page.locator('.ds-glass-nav'))
+  await expect(page.locator('.ds-glass-optics, .glass')).toHaveCount(0)
+  await expectNavigationGlass(page.locator('.ds-glass-nav'))
   const animations = await page.evaluate(() => document.getAnimations().filter((animation) => {
     const timing = animation.effect?.getComputedTiming()
     return timing && (timing.iterations === Infinity || (typeof timing.duration === 'number' && timing.duration > 100))

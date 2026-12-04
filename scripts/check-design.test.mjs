@@ -85,6 +85,8 @@ describe('source negative fixtures', () => {
   })
 
   it.each([
+    "import { LiquiGlass } from '@liqui-design/glass'",
+    "import '@liqui-design/glass/styles.css'",
     "import Glass from 'liquid-glass-react'",
     "import Glass from 'liquid-glass-react/dist/index'",
     "export { default as Glass } from 'liquid-glass-react'",
@@ -202,6 +204,23 @@ describe('CSS negative fixtures', () => {
   ])('allows scoped design-system optics: %s', async (source) => {
     expect(await checkCss('src/design-system/glass.css', source, { standard: false })).toEqual([])
     expect(await checkCss('src/design-system/glass.css', source.replaceAll('ds-glass-nav', 'ds-glass-card'), { standard: false })).not.toEqual([])
+  })
+
+  it('allows tinted glass surfaces only in glass.css', async () => {
+    const source = '.ds-surface.ds-glassable.is-glass.ds-date-card { --ds-glass-color: var(--ds-primary-container); }'
+    expect(await checkCss('src/design-system/glass.css', source, { standard: false })).toEqual([])
+    expect(await checkCss('src/app.css', source, { standard: false })).not.toEqual([])
+    expect(await checkCss('src/design-system/glass.css', source.replace('ds-date-card', 'ds-other-card'), { standard: false })).not.toEqual([])
+  })
+
+  it('only allows static blur on the explicit enabled material plane', async () => {
+    for (const surface of ['.ds-glass-nav.is-glass', '.ds-surface.ds-glassable.is-glass']) {
+      const source = `${surface} .ds-glass-layer[data-static]::before { backdrop-filter: blur(12px); }`
+      expect(await checkCss('src/design-system/glass.css', source, { standard: false })).toEqual([])
+      expect(await checkCss('src/app.css', source, { standard: false })).not.toEqual([])
+      expect(await checkCss('src/design-system/glass.css', source.replace('.is-glass', ''), { standard: false })).not.toEqual([])
+      expect(await checkCss('src/design-system/glass.css', source.replace('[data-static]', ''), { standard: false })).not.toEqual([])
+    }
   })
 
   it('keeps existing navigation descendant scope without sibling escapes', async () => {

@@ -3,24 +3,22 @@
 
   position: fixed;
   z-index: 1100;
-  right: var(--ds-space-4);
-  bottom: max(var(--ds-space-4), env(safe-area-inset-bottom));
-  left: var(--ds-space-4);
-  width: fit-content;
+  inset: var(--ds-navigation-top, auto) var(--ds-navigation-right, var(--ds-space-4)) max(var(--ds-space-4), env(safe-area-inset-bottom)) var(--ds-navigation-left, var(--ds-space-4));
+  width: var(--ds-navigation-width, fit-content);
   max-width: calc(100% - var(--ds-space-8));
   margin-inline: auto;
-  padding: var(--ds-space-2);
+  padding: var(--ds-navigation-padding, var(--ds-space-2));
   overflow: hidden;
   isolation: isolate;
-  border: var(--ds-border) solid var(--ds-outline-variant);
-  border-radius: var(--ds-shape-full);
+  border-radius: var(--ds-navigation-radius);
   background: var(--ds-glass-color);
-  box-shadow: var(--ds-shadow);
 }
 
 .ds-glass-nav.is-glass {
-  background: color-mix(in srgb, var(--ds-glass-color) calc(var(--ds-glass-alpha) * 100%), transparent);
-  backdrop-filter: blur(24px) saturate(125%);
+  --ds-glass-tint-alpha: var(--ds-glass-alpha);
+
+  background: transparent;
+  box-shadow: var(--ds-glass-navigation-shadow);
 }
 
 .ds-glass-nav .ds-glass-layer {
@@ -34,26 +32,13 @@
 
 .ds-glass-nav .ds-glass-optics {
   position: absolute !important;
-  z-index: -1;
+  z-index: 0;
   inset: 0 !important;
   width: 100%;
   height: 100%;
   border-radius: inherit;
   pointer-events: none;
   transform: none !important;
-}
-
-.ds-glass-nav .glass {
-  width: 100%;
-  height: 100%;
-  border-radius: inherit !important;
-  box-shadow: none !important;
-}
-
-.ds-glass-nav .ds-glass-spacer {
-  display: block;
-  width: var(--ds-target);
-  height: var(--ds-target);
 }
 
 .ds-glass-nav .ds-navigation-content {
@@ -63,12 +48,129 @@
   justify-content: center;
 }
 
+/* 卡片、日历、课表：与导航共用同一套光学层，按容器圆角裁切。 */
+.ds-glassable {
+  position: relative;
+  isolation: isolate;
+}
+
+.ds-surface.ds-glassable.is-glass {
+  --ds-glass-color: var(--ds-surface-high);
+  --ds-glass-tint-alpha: var(--ds-glass-surface-alpha);
+
+  background-color: transparent;
+  box-shadow: var(--ds-glass-surface-shadow);
+}
+
+/* 玻璃态沿用卡片原有的容器色，避免彩色卡片被中性玻璃底色覆盖。 */
+.ds-surface.ds-glassable.is-glass.ds-date-card { --ds-glass-color: var(--ds-primary-container); }
+.ds-surface.ds-glassable.is-glass.ds-priority { --ds-glass-color: var(--ds-secondary-container); }
+.ds-surface.ds-glassable.is-glass.ds-timeline-item { --ds-glass-color: var(--ds-surface-container); }
+.ds-surface.ds-glassable.is-glass.ds-stat { --ds-glass-color: var(--ds-secondary-container); }
+
+.ds-glassable .ds-glass-layer {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.ds-glassable .ds-glass-optics {
+  position: absolute !important;
+  z-index: 0;
+  inset: 0 !important;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  pointer-events: none;
+  transform: none !important;
+}
+
+.ds-glass-nav .ds-glass-optics .liqui-glass__refract,
+.ds-surface.ds-glassable.is-glass .ds-glass-optics .liqui-glass__refract {
+  opacity: var(--ds-glass-refraction-opacity);
+  mask-image: var(--ds-glass-refraction-mask);
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+}
+
+.ds-glass-nav .ds-glass-layer::after,
+.ds-glassable .ds-glass-layer::after {
+  --ds-glass-tint-color: color-mix(in srgb, var(--ds-glass-color), var(--ds-surface) var(--ds-glass-clear-mix));
+
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-radius: inherit;
+  background-color: color-mix(in srgb, var(--ds-glass-tint-color) calc(var(--ds-glass-tint-alpha) * 100%), transparent);
+  background-image: var(--ds-glass-sheen);
+  box-shadow: var(--ds-glass-inner-shadow);
+  content: '';
+}
+
+.ds-glass-nav.is-glass .ds-glass-rim,
+.ds-surface.ds-glassable.is-glass .ds-glass-rim,
+.ds-glass-nav.is-glass .ds-glass-caustic,
+.ds-surface.ds-glassable.is-glass .ds-glass-caustic {
+  --ds-glass-rim-background: radial-gradient(ellipse at var(--ds-glass-light-x, 18%) var(--ds-glass-light-y, 0%), var(--ds-glass-rim-glint), transparent 62%), var(--ds-glass-rim);
+
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  padding: 2px;
+  border-radius: inherit;
+  background: var(--ds-glass-rim-background);
+  mask: var(--ds-glass-rim-mask) content-box, var(--ds-glass-rim-mask);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.ds-glass-nav.is-glass .ds-glass-caustic,
+.ds-surface.ds-glassable.is-glass .ds-glass-caustic {
+  inset: 2px;
+  padding: 4px;
+  border-radius: var(--ds-glass-inner-radius);
+  background: var(--ds-glass-caustic);
+}
+
+.ds-glass-nav.is-glass .ds-glass-caustic::after,
+.ds-surface.ds-glassable.is-glass .ds-glass-caustic::after {
+  --ds-glass-pointer-background: radial-gradient(ellipse at var(--ds-glass-light-x, 18%) var(--ds-glass-light-y, 0%), var(--ds-glass-pointer-light), transparent 38%);
+
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--ds-glass-pointer-background);
+  opacity: var(--ds-glass-light-active, 0);
+  content: '';
+}
+
+.ds-glass-nav.is-glass .ds-glass-layer[data-static]::before,
+.ds-surface.ds-glassable.is-glass .ds-glass-layer[data-static]::before {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  backdrop-filter: blur(12px) saturate(125%);
+  content: '';
+}
+
 @supports not (backdrop-filter: blur(1px)) {
   .ds-glass-nav.is-glass {
     background: var(--ds-glass-color);
   }
 
   .ds-glass-nav .ds-glass-layer {
+    display: none;
+  }
+
+  .ds-surface.ds-glassable.is-glass {
+    background-color: var(--ds-glass-color);
+    box-shadow: none;
+  }
+
+  .ds-glassable .ds-glass-layer {
     display: none;
   }
 }
@@ -85,6 +187,18 @@
   }
 
   .ds-glass-nav .ds-glass-layer {
+    display: none;
+  }
+
+  .ds-surface.ds-glassable.is-glass {
+    background: Canvas;
+    color: CanvasText;
+    border-color: CanvasText;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+
+  .ds-glassable .ds-glass-layer {
     display: none;
   }
 }
