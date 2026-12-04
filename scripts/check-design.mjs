@@ -17,8 +17,10 @@ const toCssProperty = (property) => property.replace(/[A-Z]/g, (letter) => `-${l
 const protectedProperty = /^(?:color|background(?:-color|-image)?|(?:border|outline)(?:-(?:top|right|bottom|left|block|inline|block-start|block-end|inline-start|inline-end))?(?:-color|-radius)?|border-(?:top-left|top-right|bottom-left|bottom-right|start-start|start-end|end-start|end-end)-radius|(?:box|text)-shadow|font(?:-size|-family|-weight)?|line-height|letter-spacing|fill|stroke|accent-color|caret-color|text-decoration-color|-webkit-text-fill-color)$/
 const glassProperty = /^(?:-webkit-)?backdrop-filter$/
 const literalColor = /#[\da-f]{3,8}\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix)\s*\(/i
-const glassSurfaceSelector = /^\.ds-glass-nav(?:\.is-(?:glass|solid))?(?::(?:hover|focus|focus-visible|focus-within|active))?$/
-const glassScopedSelector = /^\.ds-glass-nav(?:\.is-(?:glass|solid))?(?:\s+|\s*>\s*)(?![\s>+~])/
+const glassSurfaceSelector = /^\.ds-(?:glass-nav(?:\.is-(?:glass|solid))?|surface\.ds-glassable\.is-glass(?:\.(?:ds-date-card|ds-priority|ds-timeline-item|ds-stat))?)(?::(?:hover|focus|focus-visible|focus-within|active))?$/
+const glassBaseSelector = /^\.ds-glassable$/
+const staticGlassSelector = /^\.ds-(?:glass-nav\.is-glass|surface\.ds-glassable\.is-glass) \.ds-glass-layer\[data-static\]::before$/
+const glassScopedSelector = /^\.ds-(?:glass-nav(?:\.is-(?:glass|solid))?|surface\.ds-glassable\.is-glass|glassable)(?:\s+|\s*>\s*)(?![\s>+~])/
 const cardGlassClass = /^ds-glass-card(?:$|-)/i
 
 function tokenValueAllowed(property, value, { allowColorMix = false, allowSystemColors = false } = {}) {
@@ -51,8 +53,8 @@ export const designBoundariesPlugin = stylelint.createPlugin(ruleName, (enabled)
   })
   root.walkRules((rule) => {
     for (const selector of rule.selector.split(',').map((part) => part.trim())) {
-      if (/\.ds-glass-card(?:\b|-)/i.test(selector) || (/\.[\w-]*glass[\w-]*/i.test(selector) && (!approvedGlassFile || (!glassSurfaceSelector.test(selector) && !glassScopedSelector.test(selector))))) {
-        report(rule, '玻璃材质只允许 glass.css 中的 .ds-glass-nav 本体或作用域内的 optics 后代；卡片必须保持不透明 Material。')
+      if (/\.ds-glass-card(?:\b|-)/i.test(selector) || (/\.[\w-]*glass[\w-]*/i.test(selector) && (!approvedGlassFile || (!glassSurfaceSelector.test(selector) && !glassBaseSelector.test(selector) && !glassScopedSelector.test(selector))))) {
+        report(rule, '玻璃材质只允许 glass.css 中的 .ds-glass-nav 与用户启用的 .ds-surface.ds-glassable.is-glass 本体或其作用域内的 optics 后代；未启用的卡片必须保持不透明 Material。')
       }
     }
   })
@@ -61,8 +63,8 @@ export const designBoundariesPlugin = stylelint.createPlugin(ruleName, (enabled)
     const value = declaration.value
     if (glassProperty.test(property) || (property === 'filter' && /\bblur\s*\(/i.test(value))) {
       const selector = declaration.parent.type === 'rule' ? declaration.parent.selector : ''
-      const approvedSelector = selector.split(',').every((part) => glassSurfaceSelector.test(part.trim()))
-      if (!approvedGlassFile || !approvedSelector) report(declaration, 'backdrop/blur 只允许 glass.css 的 .ds-glass-nav 本体，不允许卡片或后代。')
+      const approvedSelector = selector.split(',').every((part) => glassSurfaceSelector.test(part.trim()) || staticGlassSelector.test(part.trim()))
+      if (!approvedGlassFile || !approvedSelector) report(declaration, 'backdrop/blur 只允许 glass.css 的已批准容器或其静态材质层，不允许任意卡片或后代。')
     }
     if (property.startsWith('--')) {
       if (!property.startsWith('--ds-')) report(declaration, '自定义变量必须使用 --ds-* 命名。')
@@ -101,7 +103,7 @@ export function checkSource(filename, text) {
   for (const error of source.errors) add({ start: error.labels?.[0]?.start ?? 0 }, 'source-syntax', error.message)
   const checkModule = (node, specifier) => {
     if (isLegacyImport(specifier)) add(node, 'legacy-import', '新代码不得引用 legacy（含动态导入、重导出和数据）。')
-    if (otherUiLibrary.test(specifier) || (/^liquid-glass-react(?:\/|$)/.test(specifier) && filename !== 'src/design-system/GlassMaterial.tsx')) add(node, 'ui-library', '新 UI 统一使用设计系统内的 MUI；导航光学库只允许由 GlassMaterial 封装。')
+    if (otherUiLibrary.test(specifier) || (/^(?:liquid-glass-react|@liqui-design\/glass)(?:\/|$)/.test(specifier) && filename !== 'src/design-system/GlassMaterial.tsx')) add(node, 'ui-library', '新 UI 统一使用设计系统内的 MUI；光学库只允许由 GlassMaterial 封装。')
     if (/^@mui\//.test(specifier) && !insideDesignSystem) add(node, 'mui-import', '业务代码只能从 design-system 公共出口导入 UI。')
     if (iconLibrary.test(specifier) && !insideIcons) add(node, 'icon-import', '图标库只能在 src/design-system/icons.tsx 中映射。')
     if (!insideDesignSystem) {

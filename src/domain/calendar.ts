@@ -21,16 +21,7 @@ export const weekdays = ['一', '二', '三', '四', '五', '六', '日'] as con
 export const courseWeekDays = [6, 0, 1, 2, 3, 4, 5] as const
 export const coursePeriods = Array.from({ length: 13 }, (_, index) => index + 1)
 
-export const courses: Course[] = [
-  { id: 'c1', name: '高等数学', day: 0, slot: 0, room: '教三 · 302', teacher: '李老师', time: '08:00–09:35', kind: 'math' },
-  { id: 'c2', name: '大学英语', day: 1, slot: 1, room: '教一 · 205', teacher: '陈老师', time: '10:00–11:35', kind: 'english' },
-  { id: 'c3', name: '数据结构', day: 2, slot: 0, room: '教四 · A203', teacher: '张老师', time: '08:00–09:35', kind: 'code' },
-  { id: 'c4', name: '离散数学', day: 3, slot: 2, room: '教三 · 401', teacher: '王老师', time: '14:00–15:35', kind: 'math' },
-  { id: 'c5', name: '大学英语', day: 4, slot: 0, room: '教一 · 205', teacher: '陈老师', time: '08:00–09:35', kind: 'english' },
-  { id: 'c6', name: '数据结构', day: 4, slot: 2, room: '教四 · A203', teacher: '张老师', time: '14:00–15:35', kind: 'code' },
-  { id: 'c7', name: '程序设计实验', day: 1, slot: 3, room: '实验楼 · 502', teacher: '刘老师', time: '16:00–17:35', kind: 'code' },
-  { id: 'c8', name: '体育', day: 2, slot: 2, room: '桂园操场', teacher: '赵老师', time: '14:00–15:35', kind: 'sport' },
-]
+export const courses: Course[] = []
 
 export function dateKey(value: Date) {
   return `${String(value.getUTCFullYear()).padStart(4, '0')}-${String(value.getUTCMonth() + 1).padStart(2, '0')}-${String(value.getUTCDate()).padStart(2, '0')}`

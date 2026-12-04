@@ -1,6 +1,6 @@
 # 群务台 · Material 设计系统重构
 
-React + TypeScript 本地交互原型，七个工作区共用同一套组件、主题、图标与形状。源码分支为 `codex/md3-design-system`；恢复卡片玻璃扩展前的材质边界，保留 MD3 重构与导航 Liquid Glass。恢复版已发布至 GitHub Pages，并完成线上资源与手机 / 桌面材质核对。
+React + TypeScript 群务工作台，七个工作区共用同一套组件、主题、图标与形状。在「显示 → 主题与配色」可选择经典或 Liquid Glass 材质。Liquid Glass 默认只用于导航，其他区域可按需开启。调研、设计和历次验收说明见 [可选玻璃方案](docs/LIQUID-GLASS.md)。
 
 ## 运行与预览
 
@@ -17,7 +17,7 @@ npm run dev
 - `npm run build` 生成 `dist/index.html` 与 `dist/legacy.html`；`npm run preview` 使用 4180，不能与 dev 同时启动。浏览器测试使用独立 4181，不复用开发服务。
 - 发布时必须使用完整 `dist/`，不能仅传一个 HTML。旧的单文件打包脚本已归档到 `legacy/build-standalone.mjs`，不适用于当前多入口构建，也不再提供 `build:standalone` 命令。
 
-### GitHub Pages 发布状态
+### GitHub Pages 历史发布状态（不含本轮改动）
 
 Pages 保持 legacy build type、`main` 根目录；不新增部署 workflow、不迁移 Pages 配置、不 force push。源码与静态产物分支分离：
 
@@ -33,8 +33,8 @@ Pages 保持 legacy build type、`main` 根目录；不新增部署 workflow、�
 ## 设计与工程入口
 
 - `src/design-system`：MUI 交互基础、Material Color Utilities 语义色、统一字体/形状/动效、Material Rounded 图标、控件封装。
-- 新界面为 **MD3-inspired 适配**，不宣称原生完整 MD3 Expressive。Liquid Glass 恢复为仅导航使用；Material 交互、字体和图标保持不变。
-- `Surface` 与设置折叠卡 `Section` 恢复不透明 Material 表面，不带 `.ds-glass-card` 或光学装饰层；日期、天气、优先事项、内联日历、任务、统计、课表外层及时间线 `li` 均实底，语义容器色与对应文字色保留。课程按钮、输入框和 dialogs 同样实底，不嵌套玻璃。
+- 新界面为 **MD3-inspired 适配**，不宣称原生完整 MD3 Expressive。Liquid Glass 默认仅导航；Material / Campus 的布局、配色、字体、图标与交互保持不变。
+- 作用区域分为五组：导航栏、天气与日期、日程与事项、课表、资料与统计。未选择的区域仍为原有实色；设置折叠卡 `Section`、课程按钮、输入框和 dialogs 始终实底，不嵌套玻璃。`Surface` 仅在显式 `glass` 开启时挂载材质装饰。
 - `src/domain`：原始事项、课表/日期、偏好、壁纸与会话状态；`src/pages`：七页业务组合。
 - 业务仅从 `src/design-system/index.ts` 消费控件；不要直接导入第三方 UI / 图标库、复制主题或增加页面级玻璃效果。
 - 原始 `src` 完整保留在 `legacy/src`，独立文档隔离旧 CSS；Ant Design / Mantine / Radix / Lucide 等旧依赖仅服务旧版。
@@ -51,15 +51,17 @@ npm run test:e2e                 # 手机/桌面、亮暗、键盘、axe、事�
 
 `npm ci` 的 prepare 安装 Husky；pre-commit 运行 lint-staged 和完整 check。源码分支的现有质量 CI 在 push / PR 上运行相同静态门禁、双入口构建与浏览器验收，不新增部署 workflow；Pages 继续从静态 `main` 根目录发布。质量通过不等于 Pages 已部署。完整约束和执行范围见 `docs/QUALITY-GATES.md`。
 
-`npm run check` 已通过 TypeScript、Stylelint、设计门禁及 **199 项测试**；`npm run build` 与 `node scripts/check-design.mjs --built` 通过。定向 E2E **31 / 31 通过**（390px / 1280px 暗色场景 21 项，320px / 768px 首页与卡片实底场景 10 项），未重跑完整 186 项矩阵；浏览器使用仓库外配置与缓存 Chromium revision 1234。恢复版验证记录见 `docs/REFACTOR-PLAN.md` 第 9 节；第 8 节卡片玻璃阶段的结果仅作历史记录。
+2026-12-02 的 218 项单元测试和区域化浏览器验证见 [可选玻璃验收](docs/LIQUID-GLASS.md#验收记录)。2026-11-30 恢复版的 199 项单元测试和 31 项定向 E2E 见 `docs/REFACTOR-PLAN.md` 第 9 节。这两组数据仅为历史记录，当前分支的结果以本次 PR 与 CI 为准。
 
 ## 功能与数据边界
 
 - 固定演示日为 **2026-11-27**；`11/27` 是同字号、同颜色的连续文本。时钟实时更新，时区默认跟随系统，可在显示页选择 IANA 时区。
 - 事项、完成与归档状态仅保留当前会话，刷新重置；手动添加不等于 AI 提取。搜索、分类、原文、附件名称、完成/撤销和归档/恢复保留。
-- 课表为虚构数据，支持日/周、1–20 周及课程详情；天气明确标为示例，不申请定位。
-- 主题、字体、形状、时区、导航玻璃/透明度、提醒及来源设置保存在本机。Liquid Glass 开关与 0–100 透明度仅控制导航；共享 provider 的 `glassEnabled` 与 `--ds-glass-alpha` 不影响内容卡片，不再输出卡片玻璃 alpha。
-- 关闭、透明度 0、系统减少透明度或 forced-colors 时导航使用实底，不覆盖保存的透明度；没有手动“减少透明度”开关。reduced-motion 不挂载导航折射组件，保留启用状态下的导航静态磨砂；`Surface` / `Section` 在所有状态下均为不透明 Material 表面。
+- 课表默认打开方块式周视图，可切换日课单；课程数据边界不变。今天页的天气由 Open-Meteo 提供，支持当前天气和逐小时预报；从「显示 → 天气」搜索地区，只在本机保存选中的地区，不申请设备定位。搜索词和所选地区的坐标由浏览器直接发送至天气服务；连接失败时显示错误和重试，不显示示例数据。
+- 天气地点搜索优先显示匹配的城市，省略同名小地名；查区县时可输入全名。地名以 Open-Meteo/GeoNames 的覆盖为准，本地补充长沙县和岳麓区的代表性预报坐标（[长沙县](https://jour.hhu.edu.cn/szybh/article/pdf/20260422#page=2)、[岳麓区](https://www.wikidata.org/wiki/Q182511)），不包含全国区县库。区县天气也由 Open-Meteo 实时查询。
+- 手动事项从「事项 → 添加事项」打开。时间可暂留「待确认」，也可设为「截止」或「开始」。
+- 主题、字体、形状、时区、玻璃/透明度/九个作用区域、提醒及来源设置保存在本机。Liquid Glass 总开关与 0–100 透明度控制所有已选择区域；只重置玻璃不会清空其他偏好。
+- 关闭、透明度 0、系统减少透明度或 forced-colors 时所有区域使用实底，不覆盖保存的选择；没有额外手动“减少透明度”开关。reduced-motion 不挂载折射组件，但保留启用区域的静态磨砂；`Section` 始终实底。Safari / Firefox 的实际折射和性能仍需独立验收。
 - 壁纸支持主题预设和 PNG/JPEG/WebP 本机导入，最大 20 MiB / 80MP，长边缩至 1920px；保存在 IndexedDB，不上传、不随静态发布或事项导出传播。
 - NapCat 只在点击连接时请求；Token 仅保留内存，不存储或导出。来源订阅、提醒规则与预览不等于后台同步或系统推送服务。
 - JSON / TXT / CSV 为本地事项副本；不是包含偏好与壁纸的完整备份，暂不支持导入恢复。

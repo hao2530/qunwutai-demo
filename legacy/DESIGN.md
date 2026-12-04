@@ -132,7 +132,7 @@
 - web-design-guidelines：https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines
 - impeccable：https://github.com/pbakaus/impeccable/tree/main/.agents/skills/impeccable
 
-本机安装目录分别为 `/Users/huanghao/.codex/skills/frontend-design`、`/Users/huanghao/.codex/skills/web-design-guidelines`、`/Users/huanghao/.codex/skills/impeccable`。早期仅阅读文档；软件工作台修订中尝试了 Impeccable 上下文启动器，但因引擎不可用未成功，之后直接阅读现有文档，没有安装引擎或添加应用依赖。
+早期仅阅读 `frontend-design`、`web-design-guidelines` 和 `impeccable` 的说明；软件工作台修订中尝试了 Impeccable 上下文启动器，但因引擎不可用未成功，之后直接阅读现有文档，没有安装引擎或添加应用依赖。
 
 采用「先确定视觉方向、排版承担层次、主要视觉焦点保持克制、截图后自查」的方法，并参考响应式布局、键盘焦点与深色浮层的一致性要求。
 

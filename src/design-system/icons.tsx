@@ -30,7 +30,10 @@ import InfoRounded from '@mui/icons-material/InfoRounded'
 import WarningRounded from '@mui/icons-material/WarningRounded'
 import MenuBookRounded from '@mui/icons-material/MenuBookRounded'
 import DeleteRounded from '@mui/icons-material/DeleteRounded'
+import DragIndicatorRounded from '@mui/icons-material/DragIndicatorRounded'
 import type { SvgIconProps } from '@mui/material/SvgIcon'
+import SvgIcon from '@mui/material/SvgIcon'
+import { CalendarDays, Calendar, Inbox, Network, Bell, Palette, Database, Plus, X, Check, Archive, Search, ChevronLeft, ChevronRight, ChevronDown, Download, Upload, Globe, Settings, Link, Ellipsis, Clock, MapPin, RotateCcw, Sun, Moon, Monitor, Info, TriangleAlert, BookOpen, Trash2, GripVertical } from 'lucide-react'
 
 const icons = {
   today: TodayRounded, calendar: CalendarMonthRounded, tasks: InboxRounded, sources: HubRounded,
@@ -40,16 +43,23 @@ const icons = {
   download: DownloadRounded, upload: UploadRounded, palette: PaletteRounded, language: LanguageRounded,
   settings: SettingsRounded, link: LinkRounded, more: MoreHorizRounded, clock: ScheduleRounded,
   location: LocationOnRounded, restore: RestoreRounded, sun: LightModeRounded, moon: DarkModeRounded,
-  system: BrightnessAutoRounded, info: InfoRounded, warning: WarningRounded, book: MenuBookRounded, delete: DeleteRounded,
+  system: BrightnessAutoRounded, info: InfoRounded, warning: WarningRounded, book: MenuBookRounded, delete: DeleteRounded, drag: DragIndicatorRounded,
 } as const
 
 export type IconName = keyof typeof icons
-const IconContext = createContext<SvgIconProps['fontSize']>('medium')
-export function IconProvider({ children }: { children: ReactNode }) {
-  return <IconContext.Provider value="medium">{children}</IconContext.Provider>
+const outlineIcons = {
+  today: CalendarDays, calendar: Calendar, tasks: Inbox, sources: Network, bell: Bell, display: Palette, data: Database,
+  add: Plus, close: X, check: Check, archive: Archive, search: Search, back: ChevronLeft, forward: ChevronRight, expand: ChevronDown,
+  download: Download, upload: Upload, palette: Palette, language: Globe, settings: Settings, link: Link, more: Ellipsis, clock: Clock,
+  location: MapPin, restore: RotateCcw, sun: Sun, moon: Moon, system: Monitor, info: Info, warning: TriangleAlert, book: BookOpen, delete: Trash2, drag: GripVertical,
+} satisfies Record<IconName, typeof Plus>
+const IconContext = createContext<'rounded' | 'outline'>('rounded')
+export function IconProvider({ children, family = 'rounded' }: { children: ReactNode; family?: 'rounded' | 'outline' }) {
+  return <IconContext.Provider value={family}>{children}</IconContext.Provider>
 }
 export function Icon({ name, ...props }: { name: IconName } & SvgIconProps) {
-  const fontSize = useContext(IconContext)
+  const family = useContext(IconContext)
+  if (family === 'outline') return <SvgIcon component={outlineIcons[name]} inheritViewBox aria-hidden="true" focusable="false" {...props} sx={{ fill: 'none', ...props.sx }} />
   const Component = icons[name]
-  return <Component aria-hidden="true" focusable="false" fontSize={fontSize} {...props} />
+  return <Component aria-hidden="true" focusable="false" fontSize="medium" {...props} />
 }

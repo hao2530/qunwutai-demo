@@ -1,5 +1,6 @@
 import { useEffect, useState, type CSSProperties } from 'react'
 import { useWallpaper } from '../domain/wallpaper'
+import { useDesign } from './DesignProvider'
 import { Alert, Button, Chip, FilePicker, Section, Tabs, Typography } from './components'
 import { Icon } from './icons'
 import './wallpaper.css'
@@ -18,6 +19,7 @@ export function WallpaperControls() {
 
 export function WallpaperBackdrop() {
   const { wallpaper } = useWallpaper()
+  const { glassRegions } = useDesign()
   const [image, setImage] = useState<{ blob: Blob; url: string } | null>(null)
   useEffect(() => {
     if (wallpaper.mode !== 'custom' || !wallpaper.image) { setImage(null); return }
@@ -28,5 +30,5 @@ export function WallpaperBackdrop() {
   const url = wallpaper.mode === 'custom' && image && image.blob === wallpaper.image ? image.url : ''
   const safeUrl = url.startsWith('blob:') && !/[\s"'()\\<>]/.test(url) ? url : ''
   const style = safeUrl ? { '--ds-wallpaper-image': `url("${safeUrl}")` } as CSSProperties : undefined
-  return <div aria-hidden="true" className="ds-wallpaper-backdrop" data-wallpaper-mode={wallpaper.mode} style={style} />
+  return <div aria-hidden="true" className="ds-wallpaper-backdrop" data-wallpaper-mode={wallpaper.mode} data-glass={Object.values(glassRegions).some(Boolean)} style={style} />
 }

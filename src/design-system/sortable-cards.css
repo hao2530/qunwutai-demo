@@ -1,0 +1,9 @@
+.ds-sortable-card { min-width: 0; position: relative; }
+.ds-sortable-card > .ds-surface { height: 100%; }
+.ds-sortable-card.is-dragging { z-index: 6; }
+.ds-sortable-card.is-dragging > .ds-surface { outline: 2px solid var(--ds-primary); box-shadow: var(--ds-shadow); }
+.ds-drag-handle.MuiIconButton-root { touch-action: none; cursor: grab; }
+.ds-drag-handle.MuiIconButton-root:active { cursor: grabbing; }
+.ds-status-bar { position: sticky; top: var(--ds-space-2); z-index: 7; align-self: flex-start; background: var(--ds-background); border-radius: var(--ds-shape-full); }
+.ds-status-bar.is-dragging { outline: 2px dashed var(--ds-outline); outline-offset: var(--ds-space-1); }
+.ds-status-drop.is-over.MuiToggleButton-root { background: var(--ds-primary-container); color: var(--ds-on-primary-container); outline: 2px solid var(--ds-primary); outline-offset: -2px; }

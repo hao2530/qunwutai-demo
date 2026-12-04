@@ -97,46 +97,15 @@ describe('course migration baseline', () => {
     })
   })
 
-  it('preserves all eight original courses, teachers, rooms and times', () => {
-    expect(courses).toEqual([
-      { id: 'c1', name: '高等数学', day: 0, slot: 0, room: '教三 · 302', teacher: '李老师', time: '08:00–09:35', kind: 'math' },
-      { id: 'c2', name: '大学英语', day: 1, slot: 1, room: '教一 · 205', teacher: '陈老师', time: '10:00–11:35', kind: 'english' },
-      { id: 'c3', name: '数据结构', day: 2, slot: 0, room: '教四 · A203', teacher: '张老师', time: '08:00–09:35', kind: 'code' },
-      { id: 'c4', name: '离散数学', day: 3, slot: 2, room: '教三 · 401', teacher: '王老师', time: '14:00–15:35', kind: 'math' },
-      { id: 'c5', name: '大学英语', day: 4, slot: 0, room: '教一 · 205', teacher: '陈老师', time: '08:00–09:35', kind: 'english' },
-      { id: 'c6', name: '数据结构', day: 4, slot: 2, room: '教四 · A203', teacher: '张老师', time: '14:00–15:35', kind: 'code' },
-      { id: 'c7', name: '程序设计实验', day: 1, slot: 3, room: '实验楼 · 502', teacher: '刘老师', time: '16:00–17:35', kind: 'code' },
-      { id: 'c8', name: '体育', day: 2, slot: 2, room: '桂园操场', teacher: '赵老师', time: '14:00–15:35', kind: 'sport' },
-    ])
-    expect(new Set(courses.map(course => course.id)).size).toBe(8)
-    expect(new Set(courses.map(course => `${course.day}-${course.slot}`)).size).toBe(8)
+  it('clears the demo timetable and tasks for a clean start', () => {
+    expect(courses).toEqual([])
+    expect(tasks).toEqual([])
   })
 
-  it('keeps 13 periods, two-period course blocks and empty weekends', () => {
+  it('keeps 13 periods and labels a two-period course block', () => {
     expect(coursePeriods).toEqual(Array.from({ length: 13 }, (_, index) => index + 1))
-    courses.forEach(course => {
-      const start = course.slot * 2 + 1
-      expect(coursePeriods).toContain(start)
-      expect(coursePeriods).toContain(start + 1)
-      expect(coursePeriodLabel(course)).toBe(`第 ${start}–${start + 1} 节`)
-    })
-    expect(coursePeriodLabel(courses[6])).toBe('第 7–8 节')
-    expect(courses.filter(course => course.day === 5 || course.day === 6)).toEqual([])
-  })
-
-  it('retains the five-item Friday timeline and equal-time course/task entries', () => {
-    expect(courseDate(DEMO_WEEK, weekday(DEMO_DATE))).toBe(DEMO_DATE)
-    const timeline = [
-      ...courses.filter(course => course.day === weekday(DEMO_DATE)).map(course => ({ id: course.id, time: course.time.split('–')[0] })),
-      ...tasks.filter(task => task.date === DEMO_DATE).map(task => ({ id: task.id, time: task.time ?? '' })),
-    ].sort((first, second) => first.time.localeCompare(second.time))
-    expect(timeline).toEqual([
-      { id: 'c5', time: '08:00' },
-      { id: 'c6', time: '14:00' },
-      { id: 'meeting', time: '14:00' },
-      { id: 'library', time: '20:00' },
-      { id: 'report', time: '23:59' },
-    ])
+    expect(coursePeriodLabel({ id: 'x', name: '测试课程', day: 0, slot: 0, room: '', teacher: '', time: '08:00–09:35', kind: 'math' })).toBe('第 1–2 节')
+    expect(coursePeriodLabel({ id: 'y', name: '测试课程', day: 0, slot: 3, room: '', teacher: '', time: '16:00–17:35', kind: 'code' })).toBe('第 7–8 节')
   })
 })
 

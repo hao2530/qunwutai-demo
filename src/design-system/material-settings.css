@@ -1,0 +1,37 @@
+.ds-material-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ds-space-4) var(--ds-space-6);
+}
+
+.ds-material-choice {
+  min-width: 0;
+  padding-bottom: var(--ds-space-3);
+  border-bottom: var(--ds-border) solid var(--ds-outline-variant);
+}
+
+.ds-material-preview {
+  display: grid;
+  place-items: center;
+  padding: var(--ds-space-6);
+  border-radius: var(--ds-shape-large);
+  background: var(--ds-material-preview-background);
+}
+
+.ds-material-sample {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-3);
+  width: 100%;
+  max-width: 480px;
+}
+
+@media (width <= 600px) {
+  .ds-material-choices {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ds-material-preview {
+    padding: var(--ds-space-4);
+  }
+}
